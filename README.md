@@ -10,5 +10,9 @@ Landing, privacy policy, terms and support pages for **Capa: AI Photo Studio**, 
 - Deploy: push to `main` → `.github/workflows/pages.yml` publishes `site/`.
 - DNS: heycapa.com is delegated to our Technitium (ns1/ns2.whitekiwi.link), not Porkbun. Records live in infra `services/technitium/terraform/public-zones.json`: apex A/AAAA → GitHub Pages IPs, `www` CNAME → `sablers.github.io`, `api` → edge.whitekiwi.link (capa-server).
 - Colours follow [sablers/capa-design](https://github.com/sablers/capa-design) tokens. Screens and icon come from its `specimens/` and `brand/`.
+- Link previews: every page has Open Graph and Twitter tags with a preview image in its own language, `site/assets/og/<lang>.png` (invites: `invite-<lang>.png`). Redraw them after a copy change with `python3 tools/og.py` (needs Chrome and the fonts listed in its docstring).
+- Search: JSON-LD (Organization, WebSite, MobileApplication on home; FAQPage on support), sitemap with hreflang and lastmod, `robots.txt` that names AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, …) as welcome, and `/llms.txt` built from the English copy.
+- Search engine ownership: Google Search Console uses a DNS TXT record on heycapa.com (Technitium). Naver and Bing tags go in `VERIFY` in `tools/build.py` (added to the English home page only). `APP_STORE_ID` turns on Safari's app banner once Capa is public.
+- IndexNow: after each deploy the workflow sends every sitemap URL to api.indexnow.org (Bing, Naver, Yandex, Seznam). The key file is `site/<INDEXNOW_KEY>.txt`.
 - Local preview: `cd site && python3 -m http.server 8000`.
 - Contact: support@sablers.com (support), dev@sablers.com (development).

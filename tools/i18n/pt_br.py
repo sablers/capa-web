@@ -41,7 +41,7 @@ C = {
     },
     "support": {
         "title": "Ajuda · Capa",
-        "desc": "Ajuda com o Capa: AI Photo Studio, como participar do beta no TestFlight e como falar com a gente.",
+        "desc": "Ajuda com a Capa: AI Photo Studio, como participar do beta no TestFlight e como falar com a gente.",
         "h1": "Ajuda",
         "meta": "Costumamos responder em até dois dias úteis.",
         "email": "E-mail",
@@ -62,7 +62,7 @@ C = {
     },
     "privacy": {
         "title": "Política de privacidade · Capa",
-        "desc": "Como o Capa: AI Photo Studio trata suas fotos e seus dados pessoais.",
+        "desc": "Como a Capa: AI Photo Studio trata suas fotos e seus dados pessoais.",
         "h1": "Política de privacidade",
         "intro": "Esta política explica como a Sablers (“nós”) trata as informações no <strong>Capa: AI Photo Studio</strong> (“Capa”), nosso app para iPhone. A Capa cria fotos a partir das imagens que você envia, por isso guardamos o mínimo possível, pelo menor tempo possível.",
         "table_h": "Quais dados coletamos",
@@ -89,7 +89,7 @@ C = {
     },
     "terms": {
         "title": "Termos de uso · Capa",
-        "desc": "Termos de uso do Capa: AI Photo Studio.",
+        "desc": "Termos de uso da Capa: AI Photo Studio.",
         "h1": "Termos de uso",
         "intro": "Estes termos valem para o <strong>Capa: AI Photo Studio</strong>, oferecido pela Sablers. Ao usar a Capa, você concorda com eles e com o Contrato de Licença de Usuário Final padrão da Apple.",
         "sections": [

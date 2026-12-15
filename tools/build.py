@@ -5,14 +5,23 @@ Copy lives in tools/i18n/<lang>.py (one dict per language, same shape as en.py).
 English is served at /, every other language under its own prefix (/ko/, /ja/, ...).
 """
 import html
+import re
 import importlib.util
 import json
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent / "site"
 DOMAIN = "https://www.heycapa.com"
 EMAIL = "support@sablers.com"
+# Search engine ownership tags (Google Search Console, Naver Search Advisor, Bing Webmaster).
+# Paste the content="" value each one gives you; empty ones are left out.
+VERIFY = {"google-site-verification": "", "naver-site-verification": "", "msvalidate.01": ""}
+APP_STORE_ID = ""  # numeric App Store id once Capa is public: adds the Safari smart app banner
+# IndexNow key (Bing, Naver, Yandex, Seznam). The key file is served at /<key>.txt and the
+# Pages workflow pings api.indexnow.org with the sitemap after each deploy.
+INDEXNOW_KEY = "46b5cd85451d3d20d99884517b163c5a"
 
 # (module file, BCP 47 tag for hreflang/lang, URL prefix, og:locale)
 LANGS = [
@@ -62,6 +71,15 @@ def base(prefix):
     return f"/{prefix}/" if prefix else "/"
 
 
+TODAY = date.today().isoformat()
+LANG_TAG = {m: t for m, t, _, _ in LANGS}
+
+
+def plain(s):
+    """HTML fragment to plain text (for JSON-LD and llms.txt)."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -88,8 +106,13 @@ for(var i=0;i<langs.length;i++){
 </script>"""
 
 
-def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None):
+def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None, og=None, og_alt=None):
     c = C[mod]
+    og = og or f"og/{prefix or 'en'}.png"
+    og_alt = og_alt or re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c["home"]["h1"])).strip()
+    other_locales = "\n".join(f'<meta property="og:locale:alternate" content="{l}">' for m, _, _, l in LANGS if m != mod)
+    itunes = f'\n<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">' if APP_STORE_ID else ""
+    verify = "".join(f'<meta name="{k}" content="{v}">\n' for k, v in VERIFY.items() if v) if slug == "" and mod == "en" else ""
     url = f"{DOMAIN}{base(prefix)}{slug}"
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{t}" href="{DOMAIN}{base(p)}{slug}">' for _, t, p, _ in LANGS
@@ -115,7 +138,7 @@ def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None):
 {detect}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-{robots_tag}{head_links}<meta name="theme-color" content="#FCF3E9" media="(prefers-color-scheme: light)">
+{verify}{robots_tag}{head_links}<meta name="theme-color" content="#FCF3E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1C1B" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -126,10 +149,16 @@ def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{DOMAIN}/assets/og.png">
+{other_locales}
+<meta property="og:image" content="{DOMAIN}/assets/{og}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{DOMAIN}/assets/{og}">{itunes}
 </head>
 <body>
 <a class="skip" href="#main">{c['skip']}</a>
@@ -180,12 +209,22 @@ def home(mod, tag, prefix):
     kinds = "\n".join(f'        <div class="kind"><h3>{k}</h3><p>{v}</p></div>' for k, v in h["kinds"])
     steps = "\n".join(f"        <li><h3>{k}</h3><p>{v}</p></li>" for k, v in h["steps"])
     facts = "\n".join(f"        <p><strong>{k}</strong>{fill(v, c, prefix, h['privacy_link'])}</p>" for k, v in h["fact_items"])
-    ld = json.dumps({
-        "@context": "https://schema.org", "@type": "MobileApplication", "name": "Capa: AI Photo Studio",
-        "alternateName": c["name"], "url": f"{DOMAIN}{base(prefix)}", "image": f"{DOMAIN}/assets/icon-512.png",
-        "description": h["desc"], "operatingSystem": "iOS", "applicationCategory": "PhotographyApplication",
-        "inLanguage": tag, "publisher": {"@type": "Organization", "name": "Sablers", "email": EMAIL},
-    }, ensure_ascii=False)
+    home_url = f"{DOMAIN}{base(prefix)}"
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": f"{DOMAIN}/#org", "name": "Sablers", "url": f"{DOMAIN}/",
+         "logo": f"{DOMAIN}/assets/icon-512.png", "email": EMAIL,
+         "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": EMAIL,
+                          "availableLanguage": [t for _, t, _, _ in LANGS]}},
+        {"@type": "WebSite", "@id": f"{DOMAIN}/#site", "name": c["name"], "alternateName": "Capa: AI Photo Studio",
+         "url": home_url, "inLanguage": tag, "publisher": {"@id": f"{DOMAIN}/#org"}},
+        {"@type": "MobileApplication", "@id": f"{DOMAIN}/#app", "name": "Capa: AI Photo Studio", "alternateName": c["name"],
+         "url": home_url, "image": f"{DOMAIN}/assets/icon-512.png", "screenshot": f"{DOMAIN}/assets/screens/light-home.jpg",
+         "description": h["desc"], "operatingSystem": "iOS", "applicationCategory": "PhotographyApplication",
+         "inLanguage": [t for _, t, _, _ in LANGS], "isAccessibleForFree": True,
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+         "featureList": [re.sub(r"<[^>]+>", "", html.unescape(k)) for k, _ in h["kinds"]],
+         "publisher": {"@id": f"{DOMAIN}/#org"}},
+    ]}, ensure_ascii=False)
     return f"""  <script type="application/ld+json">{ld}</script>
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
@@ -241,7 +280,11 @@ def support(mod, prefix):
     faq = "\n".join(
         f"        <details><summary>{q}</summary><p>{fill(a, c, prefix, s['privacy_link'])}</p></details>" for q, a in s["faq"]
     )
-    return f"""  <section class="doc">
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG_TAG[mod], "mainEntity": [
+        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(fill(a, c, prefix, s["privacy_link"]))}}
+        for q, a in s["faq"]]}, ensure_ascii=False)
+    return f"""  <script type="application/ld+json">{ld}</script>
+  <section class="doc">
     <div class="wrap">
       <h1>{s['h1']}</h1>
       <p class="meta">{s['meta']}</p>
@@ -311,14 +354,14 @@ for mod, tag, prefix, locale in LANGS:
 APP_STORE_URL = None  # set once Capa is on the App Store; until then "Get Capa" opens the beta page
 INVITE = {
     "en": ("You're invited to Capa", "Your friend invited you to Capa, the AI photo studio you just chat with. Join with this code and make your first photo: you both get 50 credits.", "Invite code", "Copy code", "Copied!", "Open in Capa", "Get Capa", ["Get Capa on your iPhone.", "Open the invite in Capa, or paste the code in Profile › Invite friends.", "Make your first photo: 50 credits each."], "This invite link has no code. Ask your friend to send it again."),
-    "ko": ("Capa에 초대받았어요", "친구가 대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 Capa에 초대했어요. 이 코드로 시작해서 첫 사진을 만들면 둘 다 50 크레딧을 받아요.", "초대 코드", "코드 복사", "복사했어요!", "Capa에서 열기", "Capa 받기", ["iPhone에 Capa를 설치해요.", "Capa에서 초대를 열거나, 프로필 › 친구 초대에 코드를 붙여 넣어요.", "첫 사진을 만들면 둘 다 50 크레딧."], "초대 코드가 없는 링크예요. 친구에게 다시 보내 달라고 해 주세요."),
-    "ja": ("Capaに招待されました", "友だちが、話すだけで写真を作れるAIフォトスタジオCapaに招待してくれました。このコードで始めて初めての写真を作ると、2人とも50クレジットもらえます。", "招待コード", "コードをコピー", "コピーしました！", "Capaで開く", "Capaを入手", ["iPhoneにCapaを入れます。", "Capaで招待を開くか、プロフィール › 友だちを招待 にコードを貼り付けます。", "初めての写真を作ると2人とも50クレジット。"], "このリンクには招待コードがありません。友だちにもう一度送ってもらってください。"),
-    "zh_hans": ("你被邀请使用 Capa", "好友邀请你使用 Capa：一个聊聊天就能做照片的 AI 照相馆。用这个邀请码加入并做出第一张照片，你们各得 50 点数。", "邀请码", "复制邀请码", "已复制！", "在 Capa 中打开", "获取 Capa", ["在 iPhone 上安装 Capa。", "在 Capa 中打开邀请，或在 个人 › 邀请好友 粘贴邀请码。", "做出第一张照片，各得 50 点数。"], "这个链接没有邀请码，请让好友再发一次。"),
-    "zh_hant": ("你受邀使用 Capa", "好友邀請你使用 Capa：聊聊天就能做照片的 AI 照相館。用這個邀請碼加入並做出第一張照片，你們各得 50 點數。", "邀請碼", "複製邀請碼", "已複製！", "在 Capa 中開啟", "取得 Capa", ["在 iPhone 上安裝 Capa。", "在 Capa 中開啟邀請，或在 個人 › 邀請好友 貼上邀請碼。", "做出第一張照片，各得 50 點數。"], "這個連結沒有邀請碼，請好友再傳一次。"),
+    "ko": ("카파에 초대받았어요", "친구가 대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 카파에 초대했어요. 이 코드로 시작해서 첫 사진을 만들면 둘 다 50 크레딧을 받아요.", "초대 코드", "코드 복사", "복사했어요!", "카파에서 열기", "카파 받기", ["iPhone에 카파를 설치해요.", "카파에서 초대를 열거나, 프로필 › 친구 초대에 코드를 붙여 넣어요.", "첫 사진을 만들면 둘 다 50 크레딧."], "초대 코드가 없는 링크예요. 친구에게 다시 보내 달라고 해 주세요."),
+    "ja": ("カパに招待されました", "友だちが、話すだけで写真を作れるAIフォトスタジオ「カパ」に招待してくれました。このコードで始めて初めての写真を作ると、2人とも50クレジットもらえます。", "招待コード", "コードをコピー", "コピーしました！", "カパで開く", "カパを入手", ["iPhoneにカパを入れます。", "カパで招待を開くか、プロフィール › 友だちを招待 にコードを貼り付けます。", "初めての写真を作ると2人とも50クレジット。"], "このリンクには招待コードがありません。友だちにもう一度送ってもらってください。"),
+    "zh_hans": ("你被邀请使用卡帕", "好友邀请你使用卡帕：一个聊聊天就能做照片的 AI 照相馆。用这个邀请码加入并做出第一张照片，你们各得 50 点数。", "邀请码", "复制邀请码", "已复制！", "在卡帕中打开", "获取卡帕", ["在 iPhone 上安装卡帕。", "在卡帕中打开邀请，或在“我的 › 邀请好友”粘贴邀请码。", "做出第一张照片，各得 50 点数。"], "这个链接没有邀请码，请让好友再发一次。"),
+    "zh_hant": ("你受邀使用卡帕", "好友邀請你使用卡帕：聊聊天就能做照片的 AI 照相館。用這個邀請碼加入並做出第一張照片，你們各得 50 點數。", "邀請碼", "複製邀請碼", "已複製！", "在卡帕中開啟", "取得卡帕", ["在 iPhone 上安裝卡帕。", "在卡帕中開啟邀請，或在「個人檔案 › 邀請好友」貼上邀請碼。", "做出第一張照片，各得 50 點數。"], "這個連結沒有邀請碼，請好友再傳一次。"),
     "es": ("Te invitaron a Capa", "Un amigo te invitó a Capa, el estudio de fotos con IA con el que solo charlas. Únete con este código y haz tu primera foto: ambos reciben 50 créditos.", "Código de invitación", "Copiar código", "¡Copiado!", "Abrir en Capa", "Obtener Capa", ["Instala Capa en tu iPhone.", "Abre la invitación en Capa o pega el código en Perfil › Invitar amigos.", "Haz tu primera foto: 50 créditos cada uno."], "Este enlace no tiene código. Pide a tu amigo que lo envíe de nuevo."),
     "fr": ("Vous êtes invité sur Capa", "Un ami vous invite sur Capa, le studio photo IA avec qui il suffit de discuter. Rejoignez-le avec ce code et faites votre première photo : vous recevez chacun 50 crédits.", "Code d'invitation", "Copier le code", "Copié !", "Ouvrir dans Capa", "Obtenir Capa", ["Installez Capa sur votre iPhone.", "Ouvrez l'invitation dans Capa, ou collez le code dans Profil › Inviter des amis.", "Faites votre première photo : 50 crédits chacun."], "Ce lien n'a pas de code. Demandez à votre ami de le renvoyer."),
     "de": ("Du bist zu Capa eingeladen", "Ein Freund lädt dich zu Capa ein, dem KI-Fotostudio, mit dem du einfach chattest. Starte mit diesem Code und mach dein erstes Foto: Ihr bekommt beide 50 Credits.", "Einladungscode", "Code kopieren", "Kopiert!", "In Capa öffnen", "Capa holen", ["Installiere Capa auf deinem iPhone.", "Öffne die Einladung in Capa oder füge den Code unter Profil › Freunde einladen ein.", "Mach dein erstes Foto: je 50 Credits."], "Dieser Link hat keinen Code. Bitte deinen Freund, ihn noch einmal zu schicken."),
-    "pt_br": ("Você foi convidado para o Capa", "Um amigo convidou você para o Capa, o estúdio de fotos com IA em que você só conversa. Entre com este código e faça sua primeira foto: vocês dois ganham 50 créditos.", "Código de convite", "Copiar código", "Copiado!", "Abrir no Capa", "Baixar o Capa", ["Instale o Capa no seu iPhone.", "Abra o convite no Capa ou cole o código em Perfil › Convidar amigos.", "Faça a primeira foto: 50 créditos para cada um."], "Este link não tem código. Peça ao seu amigo para enviar de novo."),
+    "pt_br": ("Você foi convidado para a Capa", "Um amigo convidou você para a Capa, o estúdio de fotos com IA em que você só conversa. Entre com este código e faça sua primeira foto: vocês dois ganham 50 créditos.", "Código de convite", "Copiar código", "Copiado!", "Abrir na Capa", "Baixar a Capa", ["Instale a Capa no seu iPhone.", "Abra o convite na Capa ou cole o código em Perfil › Convidar amigos.", "Faça a primeira foto: 50 créditos para cada um."], "Este link não tem código. Peça ao seu amigo para enviar de novo."),
 }
 
 
@@ -372,7 +415,8 @@ def invite(mod, prefix):
 for mod, tag, prefix, locale in LANGS:
     d = f"{prefix}/" if prefix else ""
     title, lead = INVITE[mod][0], INVITE[mod][1]
-    write(d + "invite", page(mod, tag, prefix, locale, "invite/", f"{title} · Capa", lead, invite(mod, prefix), robots="noindex"))
+    write(d + "invite", page(mod, tag, prefix, locale, "invite/", f"{title} · {C[mod]['name']}", lead, invite(mod, prefix),
+                             robots="noindex", og=f"og/invite-{prefix or 'en'}.png", og_alt=title))
 
 # One 404 page for every language: GitHub Pages serves /404.html for every miss.
 nf = "\n".join(
@@ -389,10 +433,33 @@ urls = []
 for slug in PAGES:
     alts = "".join(f'<xhtml:link rel="alternate" hreflang="{t}" href="{DOMAIN}{base(p)}{slug}"/>' for _, t, p, _ in LANGS)
     for _, _, prefix, _ in LANGS:
-        urls.append(f"  <url><loc>{DOMAIN}{base(prefix)}{slug}</loc>{alts}</url>")
+        urls.append(f"  <url><loc>{DOMAIN}{base(prefix)}{slug}</loc><lastmod>{TODAY}</lastmod>{alts}</url>")
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+# Everyone may crawl. The AI search and answer crawlers are named so it is plain that they are welcome.
+AI_BOTS = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "Claude-SearchBot",
+           "Claude-User", "ClaudeBot", "Google-Extended", "Applebot-Extended", "Applebot", "Bingbot", "Yeti",
+           "DuckAssistBot", "MistralAI-User", "Meta-ExternalAgent"]
+(ROOT / "robots.txt").write_text(
+    "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\n\n"
+    + f"Sitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+
+# llms.txt (llmstxt.org): a plain summary for AI assistants, built from the English copy.
+en = C["en"]
+lines = [f"# Capa: AI Photo Studio", "", f"> {plain(en['home']['desc'])}", "",
+         plain(en["home"]["lead"]), "", "## What Capa makes", ""]
+lines += [f"- {plain(k)}: {plain(v)}" for k, v in en["home"]["kinds"]]
+lines += ["", "## How it works", ""] + [f"{i}. {plain(k)}: {plain(v)}" for i, (k, v) in enumerate(en["home"]["steps"], 1)]
+lines += ["", "## Questions", ""]
+lines += [f"- **{plain(q)}** {plain(fill(a, en, '', en['support']['privacy_link']))}" for q, a in en["support"]["faq"]]
+lines += ["", "## Pages", "",
+          f"- [Home]({DOMAIN}/): what Capa is", f"- [Support]({DOMAIN}/support/): help, beta, contact",
+          f"- [Privacy policy]({DOMAIN}/privacy/)", f"- [Terms of use]({DOMAIN}/terms/)",
+          "", "## Other languages", ""]
+lines += [f"- [{C[m]['language']}]({DOMAIN}{base(p)})" for m, _, p, _ in LANGS[1:]]
+lines += ["", "## Contact", "", f"- Email: {EMAIL}", "- Publisher: Sablers", ""]
+(ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+(ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
 (ROOT / "CNAME").write_text("www.heycapa.com\n", encoding="utf-8")
 print("built", len(urls), "pages in", len(LANGS), "languages")

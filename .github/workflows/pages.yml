@@ -35,3 +35,13 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      # Tell Bing, Naver, Yandex and Seznam (IndexNow) that the pages changed. Bing's index also feeds ChatGPT search.
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          key=$(basename site/[0-9a-f]*.txt .txt)
+          urls=$(grep -o '<loc>[^<]*</loc>' site/sitemap.xml | sed 's/<[^>]*>//g' | python3 -c 'import json,sys;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          sleep 30
+          curl -sS -o /dev/null -w 'IndexNow %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"www.heycapa.com\",\"key\":\"$key\",\"keyLocation\":\"https://www.heycapa.com/$key.txt\",\"urlList\":$urls}"
