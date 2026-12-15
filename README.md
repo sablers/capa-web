@@ -9,4 +9,4 @@ Landing, privacy policy, terms and support pages for **Capa: AI Photo Studio**, 
 - DNS: heycapa.com is delegated to our Technitium (ns1/ns2.whitekiwi.link), not Porkbun. Records live in infra `services/technitium/terraform/public-zones.json`: apex A/AAAA → GitHub Pages IPs, `www` CNAME → `sablers.github.io`, `api` → edge.whitekiwi.link (capa-server).
 - Colours follow [sablers/capa-design](https://github.com/sablers/capa-design) tokens. Screens and icon come from its `specimens/` and `brand/`.
 - Local preview: `cd site && python3 -m http.server 8000`.
-- Contact: info@sablers.com.
+- Contact: support@sablers.com (support), dev@sablers.com (development).

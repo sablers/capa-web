@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "site"
 DOMAIN = "https://www.heycapa.com"
-EMAIL = "info@sablers.com"
+EMAIL = "support@sablers.com"
 UPDATED = {"en": "December 15, 2026", "ko": "2026년 12월 15일"}
 
 T = {
