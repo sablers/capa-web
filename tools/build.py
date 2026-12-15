@@ -17,7 +17,13 @@ DOMAIN = "https://www.heycapa.com"
 EMAIL = "support@sablers.com"
 # Search engine ownership tags (Google Search Console, Naver Search Advisor, Bing Webmaster).
 # Paste the content="" value each one gives you; empty ones are left out.
-VERIFY = {"google-site-verification": "", "naver-site-verification": "", "msvalidate.01": ""}
+# Naver is written on every page (a first visit to the English home redirects by browser
+# language). Google and Bing stay on the English home page.
+VERIFY = {
+    "google-site-verification": "",
+    "naver-site-verification": "40f5e296affc9a323f057fae66df6ae0fca18fd0",
+    "msvalidate.01": "",
+}
 APP_STORE_ID = ""  # numeric App Store id once Capa is public: adds the Safari smart app banner
 # IndexNow key (Bing, Naver, Yandex, Seznam). The key file is served at /<key>.txt and the
 # Pages workflow pings api.indexnow.org with the sitemap after each deploy.
@@ -112,7 +118,11 @@ def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None, og=None
     og_alt = og_alt or re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c["home"]["h1"])).strip()
     other_locales = "\n".join(f'<meta property="og:locale:alternate" content="{l}">' for m, _, _, l in LANGS if m != mod)
     itunes = f'\n<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">' if APP_STORE_ID else ""
-    verify = "".join(f'<meta name="{k}" content="{v}">\n' for k, v in VERIFY.items() if v) if slug == "" and mod == "en" else ""
+    verify = "".join(
+        f'<meta name="{k}" content="{v}">\n'
+        for k, v in VERIFY.items()
+        if v and (k == "naver-site-verification" or (slug == "" and mod == "en"))
+    )
     url = f"{DOMAIN}{base(prefix)}{slug}"
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{t}" href="{DOMAIN}{base(p)}{slug}">' for _, t, p, _ in LANGS
