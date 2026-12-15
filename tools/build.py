@@ -306,6 +306,74 @@ for mod, tag, prefix, locale in LANGS:
     write(d + "privacy", page(mod, tag, prefix, locale, "privacy/", c["privacy"]["title"], c["privacy"]["desc"], legal(mod, "privacy")))
     write(d + "terms", page(mod, tag, prefix, locale, "terms/", c["terms"]["title"], c["terms"]["desc"], legal(mod, "terms")))
 
+# Invite links from the app: /invite/?code=ABC123 (English; the language detector forwards to
+# /ko/invite/?code=… etc.). The code is read in the browser; nothing is sent anywhere.
+APP_STORE_URL = None  # set once Capa is on the App Store; until then "Get Capa" opens the beta page
+INVITE = {
+    "en": ("You're invited to Capa", "Your friend invited you to Capa, the AI photo studio you just chat with. Join with this code and make your first photo: you both get 50 credits.", "Invite code", "Copy code", "Copied!", "Open in Capa", "Get Capa", ["Get Capa on your iPhone.", "Open the invite in Capa, or paste the code in Profile › Invite friends.", "Make your first photo: 50 credits each."], "This invite link has no code. Ask your friend to send it again."),
+    "ko": ("Capa에 초대받았어요", "친구가 대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 Capa에 초대했어요. 이 코드로 시작해서 첫 사진을 만들면 둘 다 50 크레딧을 받아요.", "초대 코드", "코드 복사", "복사했어요!", "Capa에서 열기", "Capa 받기", ["iPhone에 Capa를 설치해요.", "Capa에서 초대를 열거나, 프로필 › 친구 초대에 코드를 붙여 넣어요.", "첫 사진을 만들면 둘 다 50 크레딧."], "초대 코드가 없는 링크예요. 친구에게 다시 보내 달라고 해 주세요."),
+    "ja": ("Capaに招待されました", "友だちが、話すだけで写真を作れるAIフォトスタジオCapaに招待してくれました。このコードで始めて初めての写真を作ると、2人とも50クレジットもらえます。", "招待コード", "コードをコピー", "コピーしました！", "Capaで開く", "Capaを入手", ["iPhoneにCapaを入れます。", "Capaで招待を開くか、プロフィール › 友だちを招待 にコードを貼り付けます。", "初めての写真を作ると2人とも50クレジット。"], "このリンクには招待コードがありません。友だちにもう一度送ってもらってください。"),
+    "zh_hans": ("你被邀请使用 Capa", "好友邀请你使用 Capa：一个聊聊天就能做照片的 AI 照相馆。用这个邀请码加入并做出第一张照片，你们各得 50 点数。", "邀请码", "复制邀请码", "已复制！", "在 Capa 中打开", "获取 Capa", ["在 iPhone 上安装 Capa。", "在 Capa 中打开邀请，或在 个人 › 邀请好友 粘贴邀请码。", "做出第一张照片，各得 50 点数。"], "这个链接没有邀请码，请让好友再发一次。"),
+    "zh_hant": ("你受邀使用 Capa", "好友邀請你使用 Capa：聊聊天就能做照片的 AI 照相館。用這個邀請碼加入並做出第一張照片，你們各得 50 點數。", "邀請碼", "複製邀請碼", "已複製！", "在 Capa 中開啟", "取得 Capa", ["在 iPhone 上安裝 Capa。", "在 Capa 中開啟邀請，或在 個人 › 邀請好友 貼上邀請碼。", "做出第一張照片，各得 50 點數。"], "這個連結沒有邀請碼，請好友再傳一次。"),
+    "es": ("Te invitaron a Capa", "Un amigo te invitó a Capa, el estudio de fotos con IA con el que solo charlas. Únete con este código y haz tu primera foto: ambos reciben 50 créditos.", "Código de invitación", "Copiar código", "¡Copiado!", "Abrir en Capa", "Obtener Capa", ["Instala Capa en tu iPhone.", "Abre la invitación en Capa o pega el código en Perfil › Invitar amigos.", "Haz tu primera foto: 50 créditos cada uno."], "Este enlace no tiene código. Pide a tu amigo que lo envíe de nuevo."),
+    "fr": ("Vous êtes invité sur Capa", "Un ami vous invite sur Capa, le studio photo IA avec qui il suffit de discuter. Rejoignez-le avec ce code et faites votre première photo : vous recevez chacun 50 crédits.", "Code d'invitation", "Copier le code", "Copié !", "Ouvrir dans Capa", "Obtenir Capa", ["Installez Capa sur votre iPhone.", "Ouvrez l'invitation dans Capa, ou collez le code dans Profil › Inviter des amis.", "Faites votre première photo : 50 crédits chacun."], "Ce lien n'a pas de code. Demandez à votre ami de le renvoyer."),
+    "de": ("Du bist zu Capa eingeladen", "Ein Freund lädt dich zu Capa ein, dem KI-Fotostudio, mit dem du einfach chattest. Starte mit diesem Code und mach dein erstes Foto: Ihr bekommt beide 50 Credits.", "Einladungscode", "Code kopieren", "Kopiert!", "In Capa öffnen", "Capa holen", ["Installiere Capa auf deinem iPhone.", "Öffne die Einladung in Capa oder füge den Code unter Profil › Freunde einladen ein.", "Mach dein erstes Foto: je 50 Credits."], "Dieser Link hat keinen Code. Bitte deinen Freund, ihn noch einmal zu schicken."),
+    "pt_br": ("Você foi convidado para o Capa", "Um amigo convidou você para o Capa, o estúdio de fotos com IA em que você só conversa. Entre com este código e faça sua primeira foto: vocês dois ganham 50 créditos.", "Código de convite", "Copiar código", "Copiado!", "Abrir no Capa", "Baixar o Capa", ["Instale o Capa no seu iPhone.", "Abra o convite no Capa ou cole o código em Perfil › Convidar amigos.", "Faça a primeira foto: 50 créditos para cada um."], "Este link não tem código. Peça ao seu amigo para enviar de novo."),
+}
+
+
+def invite(mod, prefix):
+    title, lead, code, copy, copied, open_, get, steps, missing = INVITE[mod]
+    get_url = APP_STORE_URL or f"{base(prefix)}support/"
+    lis = "".join(f"<li>{esc(t)}</li>" for t in steps)
+    return f"""  <section class="doc invite" aria-labelledby="invite-title">
+    <div class="wrap">
+      <img src="/assets/icon-512.png" alt="" width="72" height="72" class="invite-icon">
+      <h1 id="invite-title">{esc(title)}</h1>
+      <p class="lead">{esc(lead)}</p>
+      <div class="invite-code" id="invite-box">
+        <span class="invite-label">{esc(code)}</span>
+        <strong id="invite-code">——————</strong>
+        <button class="btn btn-ghost" type="button" id="invite-copy">{esc(copy)}</button>
+      </div>
+      <p class="note" id="invite-missing" hidden>{esc(missing)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="invite-open" href="capa://invite">{esc(open_)}</a>
+        <a class="btn btn-ghost" id="invite-get" href="{get_url}">{esc(get)}</a>
+      </div>
+      <ol class="invite-steps">{lis}</ol>
+    </div>
+  </section>
+  <script>
+  (function () {{
+    var copy = {json.dumps(copy, ensure_ascii=False)}, copied = {json.dumps(copied, ensure_ascii=False)};
+    var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+    if (!code) {{
+      document.getElementById("invite-box").hidden = true;
+      document.getElementById("invite-open").hidden = true;
+      document.getElementById("invite-missing").hidden = false;
+      return;
+    }}
+    document.getElementById("invite-code").textContent = code;
+    document.getElementById("invite-open").href = "capa://invite?code=" + encodeURIComponent(code);
+    // Switching language keeps the code.
+    document.querySelectorAll(".lang-menu a[data-lang]").forEach(function (a) {{ a.href += location.search; }});
+    var btn = document.getElementById("invite-copy");
+    function put() {{ return navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject(); }}
+    btn.addEventListener("click", function () {{
+      put().then(function () {{ btn.textContent = copied; setTimeout(function () {{ btn.textContent = copy; }}, 1600); }}, function () {{}});
+    }});
+    // Copy the code before leaving for the store, so it can be pasted in the app.
+    document.getElementById("invite-get").addEventListener("click", function () {{ put().catch(function () {{}}); }});
+  }})();
+  </script>"""
+
+
+for mod, tag, prefix, locale in LANGS:
+    d = f"{prefix}/" if prefix else ""
+    title, lead = INVITE[mod][0], INVITE[mod][1]
+    write(d + "invite", page(mod, tag, prefix, locale, "invite/", f"{title} · Capa", lead, invite(mod, prefix), robots="noindex"))
+
 # One 404 page for every language: GitHub Pages serves /404.html for every miss.
 nf = "\n".join(
     f'      <div lang="{t}"><h2>{C[m]["notfound"][0]}</h2><p>{C[m]["notfound"][1]} <a href="{base(p)}">{C[m]["notfound"][2]}</a></p></div>'
