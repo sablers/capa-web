@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Bon à savoir", "Des crédits simples, vos photos protégées"],
         "fact_items": [
-            ["Vous payez à la photo", "Une photo coûte en général 10 crédits, et le prix s’affiche avant de commencer. Une photo ratée ne coûte rien. À l’inscription, 40 crédits vous sont offerts."],
+            ["Vous payez à la photo", "Une photo coûte en général 10 crédits, et le prix s’affiche avant de commencer. Une photo ratée ne coûte rien. À l’inscription, 60 crédits vous sont offerts."],
             ["Discutez d’abord, inscrivez-vous ensuite", "Discutez avec Capa en invité. Connectez-vous avec Apple ou Google au moment de créer vos photos."],
             ["Vos photos sont supprimées automatiquement", "Les photos envoyées quittent notre serveur au bout de 7 jours, les résultats au bout de 30 jours. {privacy}"],
         ],
@@ -50,7 +50,7 @@ C = {
         "faq_h": "Questions fréquentes",
         "faq": [
             ["Comment fonctionnent les crédits ?", "Chaque photo coûte des crédits : 10 en général, 5 pour un agrandissement. Capa affiche le prix avant de commencer et ne facture que les photos livrées : une photo ratée ne coûte rien. Les abonnements ajoutent des crédits chaque mois, et les packs de crédits n’expirent jamais."],
-            ["Y a-t-il des crédits gratuits ?", "Oui. À l’inscription, vous recevez 40 crédits, de quoi faire environ quatre photos. Les crédits de bienvenue expirent au bout de 30 jours."],
+            ["Y a-t-il des crédits gratuits ?", "Oui. À l’inscription, vous recevez 60 crédits. Les crédits de bienvenue expirent au bout de 30 jours."],
             ["Faut-il un compte ?", "Vous pouvez discuter en invité. Pour créer des photos, connectez-vous avec Apple ou Google : vos crédits, vos achats et vos photos vous suivent si vous changez de téléphone."],
             ["Ma photo d’identité sera-t-elle acceptée ?", "Capa respecte les règles de format et de fond du document choisi, mais c’est toujours l’administration qui a le dernier mot. Vérifiez les exigences officielles avant de la déposer."],
             ["Où sont stockées mes photos ?", "Votre discussion et votre Bibliothèque sont enregistrées sur votre iPhone. Les photos envoyées sont conservées sur notre serveur 7 jours au maximum, les résultats 30 jours au maximum, puis supprimées automatiquement. Consultez la {privacy}."],

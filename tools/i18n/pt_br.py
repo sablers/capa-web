@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Bom saber", "Créditos justos e cuidado com as suas fotos"],
         "fact_items": [
-            ["Você paga por foto", "Uma foto costuma custar 10 créditos, e o preço aparece antes de começar. Se a foto falhar, não é cobrada. Ao se cadastrar, você ganha 40 créditos."],
+            ["Você paga por foto", "Uma foto costuma custar 10 créditos, e o preço aparece antes de começar. Se a foto falhar, não é cobrada. Ao se cadastrar, você ganha 60 créditos."],
             ["Converse primeiro, cadastre-se depois", "Converse com a Capa como visitante. Entre com Apple ou Google quando quiser criar fotos."],
             ["As fotos são apagadas automaticamente", "As fotos enviadas saem do nosso servidor depois de 7 dias, e os resultados depois de 30. {privacy}"],
         ],
@@ -50,7 +50,7 @@ C = {
         "faq_h": "Perguntas frequentes",
         "faq": [
             ["Como funcionam os créditos?", "Cada foto custa créditos: normalmente 10, e 5 para melhorar a qualidade. A Capa mostra o preço antes de começar e só cobra as fotos entregues, então uma foto que falhou não custa nada. Os planos adicionam créditos todo mês, e os pacotes de créditos nunca expiram."],
-            ["Tem créditos grátis?", "Tem. Ao se cadastrar, você recebe 40 créditos, o suficiente para umas quatro fotos. Os créditos de boas-vindas expiram em 30 dias."],
+            ["Tem créditos grátis?", "Tem. Ao se cadastrar, você recebe 60 créditos. Os créditos de boas-vindas expiram em 30 dias."],
             ["Preciso de uma conta?", "Você pode conversar como visitante. Para criar fotos, entre com Apple ou Google; assim seus créditos, compras e fotos não se perdem se você trocar de celular."],
             ["Minha foto 3x4 vai ser aceita?", "A Capa segue as regras de tamanho e fundo do documento escolhido, mas quem decide é sempre o órgão emissor. Confira os requisitos oficiais antes de enviar."],
             ["Onde ficam minhas fotos?", "Sua conversa e sua Biblioteca ficam salvas no seu iPhone. As fotos que você envia ficam no nosso servidor por até 7 dias, e os resultados por até 30 dias; depois são apagados automaticamente. Veja a {privacy}."],
