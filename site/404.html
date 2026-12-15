@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not found · Capa</title>
+
+<title>Page not found · Capa</title>
 <meta name="description" content="Page not found.">
-<link rel="canonical" href="https://www.heycapa.com/404">
-<link rel="alternate" hreflang="en" href="https://www.heycapa.com/404">
-<link rel="alternate" hreflang="ko" href="https://www.heycapa.com/ko/404">
-<link rel="alternate" hreflang="x-default" href="https://www.heycapa.com/404">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#FCF3E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1C1B" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -18,7 +16,7 @@
 <meta property="og:site_name" content="Capa">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.heycapa.com/404">
-<meta property="og:title" content="Not found · Capa">
+<meta property="og:title" content="Page not found · Capa">
 <meta property="og:description" content="Page not found.">
 <meta property="og:image" content="https://www.heycapa.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,29 +27,54 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Capa"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
-    <nav class="nav" aria-label="Menu">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
+    <details class="lang-menu">
+      <summary aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span></summary>
+      <ul>
+        <li><a href="/404" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li>
+        <li><a href="/ko/404" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li>
+        <li><a href="/ja/404" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/404" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-hans">简体中文</a></li>
+        <li><a href="/zh-hant/404" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant">繁體中文</a></li>
+        <li><a href="/es/404" hreflang="es" lang="es" data-lang="es">Español</a></li>
+        <li><a href="/fr/404" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/de/404" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="/pt-br/404" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+      </ul>
+    </details>
+    <nav class="nav">
       <a href="/">About</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
-      <a class="lang" href="/ko/404" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </div>
 </header>
 <main id="main">
-  <section class="doc">
+  <section class="doc notfound">
     <div class="wrap">
-      <h1>Page not found</h1>
-      <p>This page doesn’t exist. <a href="/">Go to Capa home</a> · <a href="/ko/">한국어 홈</a></p>
+      <div lang="en"><h2>Page not found</h2><p>This page doesn’t exist. <a href="/">Go to the Capa home page</a></p></div>
+      <div lang="ko"><h2>페이지를 찾을 수 없어요</h2><p>없는 페이지예요. <a href="/ko/">카파 홈으로 가기</a></p></div>
+      <div lang="ja"><h2>ページが見つかりません</h2><p>このページは存在しません。 <a href="/ja/">カパのホームへ</a></p></div>
+      <div lang="zh-Hans"><h2>页面不存在</h2><p>找不到这个页面。 <a href="/zh-hans/">返回卡帕首页</a></p></div>
+      <div lang="zh-Hant"><h2>找不到頁面</h2><p>這個頁面不存在。 <a href="/zh-hant/">回到卡帕首頁</a></p></div>
+      <div lang="es"><h2>Página no encontrada</h2><p>Esta página no existe. <a href="/es/">Ir a la página de inicio de Capa</a></p></div>
+      <div lang="fr"><h2>Page introuvable</h2><p>Cette page n’existe pas. <a href="/fr/">Revenir à l’accueil de Capa</a></p></div>
+      <div lang="de"><h2>Seite nicht gefunden</h2><p>Diese Seite gibt es nicht. <a href="/de/">Zur Capa-Startseite</a></p></div>
+      <div lang="pt-BR"><h2>Página não encontrada</h2><p>Esta página não existe. <a href="/pt-br/">Ir para o início da Capa</a></p></div>
     </div>
   </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Sablers. Capa is made by Sablers.</span>
-    <nav aria-label="Footer"><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
+    <nav><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('capa-lang',a.dataset.lang)}catch(e){}})});
+document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',function(e){var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
+</script>
 </body>
 </html>

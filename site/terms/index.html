@@ -3,11 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+if(localStorage.getItem('capa-lang'))return;
+var have=["ko", "ja", "zh-hans", "zh-hant", "es", "fr", "de", "pt-br"],langs=navigator.languages||[navigator.language||'en'];
+for(var i=0;i<langs.length;i++){
+  var l=(langs[i]||'').toLowerCase(),p=l.split('-')[0],hit=null;
+  if(p==='en')return;
+  if(p==='zh')hit=/hant|-tw|-hk|-mo/.test(l)?'zh-hant':'zh-hans';
+  else if(p==='pt')hit='pt-br';
+  else if(have.indexOf(p)>=0)hit=p;
+  if(hit){location.replace('/'+hit+location.pathname+location.search+location.hash);return;}
+}}catch(e){}})();
+</script>
 <title>Terms of Use · Capa</title>
 <meta name="description" content="Terms of use for Capa: AI Photo Studio.">
 <link rel="canonical" href="https://www.heycapa.com/terms/">
 <link rel="alternate" hreflang="en" href="https://www.heycapa.com/terms/">
 <link rel="alternate" hreflang="ko" href="https://www.heycapa.com/ko/terms/">
+<link rel="alternate" hreflang="ja" href="https://www.heycapa.com/ja/terms/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.heycapa.com/zh-hans/terms/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.heycapa.com/zh-hant/terms/">
+<link rel="alternate" hreflang="es" href="https://www.heycapa.com/es/terms/">
+<link rel="alternate" hreflang="fr" href="https://www.heycapa.com/fr/terms/">
+<link rel="alternate" hreflang="de" href="https://www.heycapa.com/de/terms/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.heycapa.com/pt-br/terms/">
 <link rel="alternate" hreflang="x-default" href="https://www.heycapa.com/terms/">
 <meta name="theme-color" content="#FCF3E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1C1B" media="(prefers-color-scheme: dark)">
@@ -29,13 +49,26 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Capa"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
-    <nav class="nav" aria-label="Menu">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
+    <details class="lang-menu">
+      <summary aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span></summary>
+      <ul>
+        <li><a href="/terms/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li>
+        <li><a href="/ko/terms/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li>
+        <li><a href="/ja/terms/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/terms/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-hans">简体中文</a></li>
+        <li><a href="/zh-hant/terms/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant">繁體中文</a></li>
+        <li><a href="/es/terms/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+        <li><a href="/fr/terms/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/de/terms/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="/pt-br/terms/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+      </ul>
+    </details>
+    <nav class="nav">
       <a href="/">About</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/" aria-current="page">Terms</a>
-      <a class="lang" href="/ko/terms/" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </div>
 </header>
@@ -44,24 +77,21 @@
     <div class="wrap">
       <h1>Terms of Use</h1>
       <p class="meta">Last updated: December 15, 2026</p>
-      <p>These terms apply to <strong>Capa: AI Photo Studio</strong>, provided by Sablers. By using Capa you agree to them, together with Apple’s Standard Licensed Application End User License Agreement.</p>
+      <p>These terms apply to <strong>Capa: AI Photo Studio</strong>, provided by Sablers. By using Capa you agree to them and to Apple’s Standard Licensed Application End User License Agreement.</p>
+      <h2>Guests and accounts</h2>
+      <p>You can chat with Capa as a guest. Making photos requires an account created with Sign in with Apple or Google. Keep your account secure; you are responsible for activity on it.</p>
       <h2>Your photos</h2>
-      <p>You keep the rights to the photos you send and to the results you create. You give us permission to process them only to provide the service. Only upload photos you have the right to use, and do not upload photos of other people without their consent.</p>
+      <p>You keep the rights to the photos you send and the results you create. You let us process them only to provide the service. Upload only photos you have the right to use, and never photos of other people without their consent.</p>
       <h2>Acceptable use</h2>
-      <ul>
-        <li>No illegal, sexual, hateful or harassing content, and no content involving minors in any harmful way.</li>
-        <li>No impersonation, fake identity documents or attempts to deceive officials.</li>
-        <li>No attempts to break, overload or reverse-engineer the service.</li>
-      </ul>
-      <p>We may refuse a request or suspend use that breaks these rules.</p>
+      <ul><li>No illegal, sexual, hateful or harassing content, and nothing that harms minors.</li><li>No impersonation, fake identity documents or attempts to mislead officials.</li><li>No attempts to break, overload or reverse-engineer the service.</li></ul><p>We may refuse requests or suspend accounts that break these rules.</p>
       <h2>AI results</h2>
-      <p>Results are made by AI and can contain mistakes. ID and passport photos follow the rules of the document you choose, but the issuing office decides whether to accept them. Check results before you use them.</p>
+      <p>Results are made by AI and can contain mistakes. ID and passport photos follow the rules for the document you choose, but the issuing office decides whether to accept them. Check results before you use them.</p>
       <h2>Credits and subscriptions</h2>
-      <p>Credits are used when a set of photos is finished; failed generations are not charged. Credits have no cash value and cannot be transferred. Subscriptions renew automatically until cancelled in your Apple ID settings. Payments and refunds are handled by Apple under its terms.</p>
-      <h2>Service changes</h2>
-      <p>Capa is in beta and may change, pause or end. We will try to give notice of major changes in the app.</p>
+      <p>Each photo has a credit price that Capa shows before it starts; you are charged only for photos delivered. Welcome credits expire after 30 days, subscription credits at the next renewal, and credit packs never expire. Credits have no cash value and cannot be transferred. Subscriptions renew automatically until you cancel them in your Apple ID settings. Payments and refunds are handled by Apple under its terms.</p>
+      <h2>Changes to the service</h2>
+      <p>Capa is in beta and may change, pause or end. We will try to announce major changes in the app.</p>
       <h2>Liability</h2>
-      <p>Capa is provided “as is”. To the extent the law allows, Sablers is not liable for indirect or consequential losses arising from use of the service. Nothing here limits rights you have under consumer law.</p>
+      <p>Capa is provided “as is”. To the extent the law allows, Sablers is not liable for indirect or consequential losses from using the service. Nothing in these terms limits your rights under consumer law.</p>
       <h2>Contact</h2>
       <p>Sablers · <a href="mailto:support@sablers.com">support@sablers.com</a></p>
     </div>
@@ -70,8 +100,13 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Sablers. Capa is made by Sablers.</span>
-    <nav aria-label="Footer"><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
+    <nav><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('capa-lang',a.dataset.lang)}catch(e){}})});
+document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',function(e){var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
+</script>
 </body>
 </html>

@@ -3,11 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+if(localStorage.getItem('capa-lang'))return;
+var have=["ko", "ja", "zh-hans", "zh-hant", "es", "fr", "de", "pt-br"],langs=navigator.languages||[navigator.language||'en'];
+for(var i=0;i<langs.length;i++){
+  var l=(langs[i]||'').toLowerCase(),p=l.split('-')[0],hit=null;
+  if(p==='en')return;
+  if(p==='zh')hit=/hant|-tw|-hk|-mo/.test(l)?'zh-hant':'zh-hans';
+  else if(p==='pt')hit='pt-br';
+  else if(have.indexOf(p)>=0)hit=p;
+  if(hit){location.replace('/'+hit+location.pathname+location.search+location.hash);return;}
+}}catch(e){}})();
+</script>
 <title>Capa: AI Photo Studio · ID, profile and pet photos by chat</title>
 <meta name="description" content="Capa is a black seal with a camera. Tell it what you need and it makes ID and passport photos, profile headshots and pet portraits from your own photos.">
 <link rel="canonical" href="https://www.heycapa.com/">
 <link rel="alternate" hreflang="en" href="https://www.heycapa.com/">
 <link rel="alternate" hreflang="ko" href="https://www.heycapa.com/ko/">
+<link rel="alternate" hreflang="ja" href="https://www.heycapa.com/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.heycapa.com/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.heycapa.com/zh-hant/">
+<link rel="alternate" hreflang="es" href="https://www.heycapa.com/es/">
+<link rel="alternate" hreflang="fr" href="https://www.heycapa.com/fr/">
+<link rel="alternate" hreflang="de" href="https://www.heycapa.com/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.heycapa.com/pt-br/">
 <link rel="alternate" hreflang="x-default" href="https://www.heycapa.com/">
 <meta name="theme-color" content="#FCF3E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1C1B" media="(prefers-color-scheme: dark)">
@@ -29,31 +49,45 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Capa"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
-    <nav class="nav" aria-label="Menu">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
+    <details class="lang-menu">
+      <summary aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span></summary>
+      <ul>
+        <li><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li>
+        <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li>
+        <li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-hans">简体中文</a></li>
+        <li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant">繁體中文</a></li>
+        <li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+        <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+      </ul>
+    </details>
+    <nav class="nav">
       <a href="/" aria-current="page">About</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
-      <a class="lang" href="/ko/" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </div>
 </header>
 <main id="main">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Capa: AI Photo Studio", "alternateName": "Capa", "url": "https://www.heycapa.com/", "image": "https://www.heycapa.com/assets/icon-512.png", "description": "Capa is a black seal with a camera. Tell it what you need and it makes ID and passport photos, profile headshots and pet portraits from your own photos.", "operatingSystem": "iOS", "applicationCategory": "PhotographyApplication", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Sablers", "email": "support@sablers.com"}}</script>
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Capa: AI Photo Studio · iPhone</span>
+        <span class="eyebrow">Capa: AI Photo Studio · for iPhone</span>
         <h1 id="hero-title">Just tell Capa<br>what photo you need</h1>
         <p class="lead">Capa is a little black seal with a camera. Chat with it, send a photo or two, and it makes ID and passport photos, profile headshots and pet portraits for you.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/support/">Join the beta</a>
+          <a class="btn btn-primary" href="/support/#beta">Join the beta</a>
           <a class="btn btn-ghost" href="#what">What it makes</a>
         </div>
         <p class="note">Now in TestFlight beta. Coming to the App Store soon.</p>
       </div>
       <div class="phones">
-        <figure class="phone"><img class="shot-light" src="/assets/screens/light-home.jpg" width="603" height="1311" fetchpriority="high" alt="Chat with Capa: pick profile photo, upscale, art style or pet photo"><img class="shot-dark" src="/assets/screens/dark-home.jpg" width="603" height="1311" alt="Chat with Capa: pick profile photo, upscale, art style or pet photo"></figure>
+        <figure class="phone"><img class="shot-light" src="/assets/screens/light-home.jpg" width="603" height="1311" fetchpriority="high" alt="Chat with Capa: choose a profile photo, upscale, art style or pet photo"><img class="shot-dark" src="/assets/screens/dark-home.jpg" width="603" height="1311" alt="Chat with Capa: choose a profile photo, upscale, art style or pet photo"></figure>
         <figure class="phone"><img class="shot-light" src="/assets/screens/light-result.jpg" width="603" height="1311" alt="Two finished passport photos with download buttons"><img class="shot-dark" src="/assets/screens/dark-result.jpg" width="603" height="1311" alt="Two finished passport photos with download buttons"></figure>
       </div>
     </div>
@@ -70,6 +104,8 @@
         <div class="kind"><h3>ID &amp; passport photos</h3><p>Sized for the country and document you choose, on a clean background.</p></div>
         <div class="kind"><h3>Profile photos</h3><p>Headshots for LinkedIn, résumés and social profiles that still look like you.</p></div>
         <div class="kind"><h3>Pet photos</h3><p>Portraits of your pet, or you and your pet together in one scene.</p></div>
+        <div class="kind"><h3>Art styles &amp; figures</h3><p>Turn a photo into an illustration, a painting, a poster or a mini figure.</p></div>
+        <div class="kind"><h3>Edits &amp; composites</h3><p>Change the background, add your dog from another photo, or merge shots into one.</p></div>
         <div class="kind"><h3>Retouch &amp; upscale</h3><p>Sharpen, restore and enlarge photos you already have.</p></div>
       </div>
     </div>
@@ -79,20 +115,20 @@
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">How it works</span><h2 id="how-title">Three steps</h2></div>
       <ol class="steps">
-        <li><h3>Tell Capa</h3><p>Pick a suggestion or type what you want, like “passport photo for Korea”.</p></li>
-        <li><h3>Add your photo</h3><p>Take a selfie or choose from your library. You can send several at once.</p></li>
-        <li><h3>Save the ones you like</h3><p>Results land in the chat and in your Library, sorted by date and by job.</p></li>
+        <li><h3>Tell Capa</h3><p>Tap a suggestion or type what you want, like “passport photo for Korea”.</p></li>
+        <li><h3>Add your photos</h3><p>Take a selfie or choose from your library. You can send several at once.</p></li>
+        <li><h3>Keep the ones you like</h3><p>Results land in the chat and in your Library, sorted by day and by task.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="section" aria-labelledby="facts-title">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Good to know</span><h2 id="facts-title">Simple credits, careful with your photos</h2></div>
+      <div class="section-head"><span class="eyebrow">Good to know</span><h2 id="facts-title">Fair credits, careful with your photos</h2></div>
       <div class="facts">
-        <p><strong>Credits</strong>One credit makes one set of photos. Subscribers get credits every period, and you can also buy credit packs on their own.</p>
-        <p><strong>No account needed</strong>Capa works without sign-up. Your chat and library stay on your iPhone.</p>
-        <p><strong>Photos are deleted on a timer</strong>Uploaded photos are removed from our server after 7 days, and results after 30 days. <a href="/privacy/">Privacy policy</a></p>
+        <p><strong>Pay per photo</strong>A photo is usually 10 credits, and the price shows before you start. Failed photos are free. Sign up and get 40 credits to try it.</p>
+        <p><strong>Chat first, sign in later</strong>Chat with Capa as a guest. Sign in with Apple or Google when you are ready to make photos.</p>
+        <p><strong>Photos are deleted on a timer</strong>Uploads leave our server after 7 days and results after 30 days. <a href="/privacy/">Privacy policy</a></p>
       </div>
     </div>
   </section>
@@ -100,8 +136,13 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Sablers. Capa is made by Sablers.</span>
-    <nav aria-label="Footer"><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
+    <nav><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('capa-lang',a.dataset.lang)}catch(e){}})});
+document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',function(e){var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
+</script>
 </body>
 </html>

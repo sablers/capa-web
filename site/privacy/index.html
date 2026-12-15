@@ -3,11 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+if(localStorage.getItem('capa-lang'))return;
+var have=["ko", "ja", "zh-hans", "zh-hant", "es", "fr", "de", "pt-br"],langs=navigator.languages||[navigator.language||'en'];
+for(var i=0;i<langs.length;i++){
+  var l=(langs[i]||'').toLowerCase(),p=l.split('-')[0],hit=null;
+  if(p==='en')return;
+  if(p==='zh')hit=/hant|-tw|-hk|-mo/.test(l)?'zh-hant':'zh-hans';
+  else if(p==='pt')hit='pt-br';
+  else if(have.indexOf(p)>=0)hit=p;
+  if(hit){location.replace('/'+hit+location.pathname+location.search+location.hash);return;}
+}}catch(e){}})();
+</script>
 <title>Privacy Policy · Capa</title>
-<meta name="description" content="How Capa: AI Photo Studio handles your photos and data.">
+<meta name="description" content="How Capa: AI Photo Studio handles your photos and personal data.">
 <link rel="canonical" href="https://www.heycapa.com/privacy/">
 <link rel="alternate" hreflang="en" href="https://www.heycapa.com/privacy/">
 <link rel="alternate" hreflang="ko" href="https://www.heycapa.com/ko/privacy/">
+<link rel="alternate" hreflang="ja" href="https://www.heycapa.com/ja/privacy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.heycapa.com/zh-hans/privacy/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.heycapa.com/zh-hant/privacy/">
+<link rel="alternate" hreflang="es" href="https://www.heycapa.com/es/privacy/">
+<link rel="alternate" hreflang="fr" href="https://www.heycapa.com/fr/privacy/">
+<link rel="alternate" hreflang="de" href="https://www.heycapa.com/de/privacy/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.heycapa.com/pt-br/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://www.heycapa.com/privacy/">
 <meta name="theme-color" content="#FCF3E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1C1B" media="(prefers-color-scheme: dark)">
@@ -19,7 +39,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.heycapa.com/privacy/">
 <meta property="og:title" content="Privacy Policy · Capa">
-<meta property="og:description" content="How Capa: AI Photo Studio handles your photos and data.">
+<meta property="og:description" content="How Capa: AI Photo Studio handles your photos and personal data.">
 <meta property="og:image" content="https://www.heycapa.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,13 +49,26 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Capa"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
-    <nav class="nav" aria-label="Menu">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
+    <details class="lang-menu">
+      <summary aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span></summary>
+      <ul>
+        <li><a href="/privacy/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li>
+        <li><a href="/ko/privacy/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li>
+        <li><a href="/ja/privacy/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/privacy/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-hans">简体中文</a></li>
+        <li><a href="/zh-hant/privacy/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant">繁體中文</a></li>
+        <li><a href="/es/privacy/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+        <li><a href="/fr/privacy/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/de/privacy/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="/pt-br/privacy/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+      </ul>
+    </details>
+    <nav class="nav">
       <a href="/">About</a>
       <a href="/support/">Support</a>
       <a href="/privacy/" aria-current="page">Privacy</a>
       <a href="/terms/">Terms</a>
-      <a class="lang" href="/ko/privacy/" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </div>
 </header>
@@ -44,44 +77,36 @@
     <div class="wrap">
       <h1>Privacy Policy</h1>
       <p class="meta">Last updated: December 15, 2026</p>
-      <p>This policy explains how Sablers (“we”) handles information in <strong>Capa: AI Photo Studio</strong> (“Capa”), our iPhone app. Capa makes photos from the pictures you send, so we have tried to keep as little as possible, for as short a time as possible.</p>
-
+      <p>This policy explains how Sablers (“we”) handles information in <strong>Capa: AI Photo Studio</strong> (“Capa”), our iPhone app. Capa makes photos from the pictures you send, so we keep as little as we can, for as short a time as we can.</p>
       <h2>What we collect</h2>
-      <table>
-        <tr><th>Data</th><th>Why</th><th>How long</th></tr>
-        <tr><td>Photos you send for a job</td><td>To make the photo you asked for</td><td>Deleted from our server after 7 days</td></tr>
-        <tr><td>Generated photos</td><td>So you can download them</td><td>Deleted from our server after 30 days</td></tr>
-        <tr><td>Chat messages you type</td><td>To understand your request and reply</td><td>Not stored on our server after the reply</td></tr>
-        <tr><td>A random device ID made by the app</td><td>To keep your credit balance and stop abuse</td><td>While you use Capa</td></tr>
-        <tr><td>Credit balance and job records</td><td>To charge credits correctly</td><td>While you use Capa</td></tr>
-      </table>
-      <p>We do not ask for your name, email or phone number to use the app. We remove location and other EXIF metadata from photos when they are uploaded. We do not use advertising trackers and we do not sell your data.</p>
-
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
+        <tbody>
+          <tr><td>Photos you send for a task</td><td>To make the photo you asked for</td><td>Deleted from our server after 7 days</td></tr>
+          <tr><td>Photos Capa makes</td><td>So you can download them</td><td>Deleted from our server after 30 days</td></tr>
+          <tr><td>Messages you type</td><td>To understand your request and reply</td><td>Not kept on our server after the reply</td></tr>
+          <tr><td>Apple or Google sign-in: account ID and email address</td><td>To keep your account, credits and purchases across devices</td><td>Until you delete your account</td></tr>
+          <tr><td>A random device ID created by the app</td><td>For guest mode, credits and abuse prevention</td><td>Until you delete your account</td></tr>
+          <tr><td>Credits, purchases and task records</td><td>To charge credits correctly</td><td>Until you delete your account</td></tr>
+        </tbody>
+      </table></div>
+      <p>You can chat as a guest without signing in. To make photos you sign in with Apple or Google. With Sign in with Apple you can hide your email, in which case we receive a private relay address. We strip location and other EXIF metadata from photos when they are uploaded. We do not use advertising trackers and we do not sell your data.</p>
       <h2>On your iPhone</h2>
-      <p>Your conversation, Library and saved photos are stored on your device. You can reset them in Profile, and deleting the app removes them. Capa asks for camera and photo library access only so you can take or pick photos, and to save results when you tap download.</p>
-
+      <p>Your conversation, Library and downloaded photos are stored on your device. You can clear the chat in Profile, and deleting the app removes local data. Capa asks for camera and photo library access only so you can take or pick photos, and to save results when you tap download.</p>
       <h2>AI processing</h2>
-      <p>To create images and understand your messages, the photos and text you send are processed by AI service providers acting on our behalf, currently OpenAI. They process the data only to return a result to us, under their API terms, which do not allow them to use API data to train their models by default.</p>
-
+      <p>To create images and understand your messages, the photos and text you send are processed by AI service providers working on our behalf, currently OpenAI (United States). They process the data only to return a result to us, and under their API terms they do not use it to train their models by default.</p>
       <h2>Purchases</h2>
-      <p>Subscriptions and credit packs are handled by Apple through the App Store. We do not receive your payment card details. We receive a record that a purchase happened so we can add credits.</p>
-
+      <p>Subscriptions and credit packs are processed by Apple through the App Store. We never receive your card details, only a record of the purchase so we can add credits.</p>
+      <h2>Deleting your account</h2>
+      <p>Profile → Delete account removes your account, photos, results, credits and sign-in details from our server immediately. Unused credits cannot be recovered. Subscriptions are managed by Apple, so cancel them in your iPhone Settings.</p>
+      <h2>Your rights</h2>
+      <p>Depending on where you live, you may have the right to access, correct, delete or export your data, to object to or restrict processing, and to complain to your data protection authority. Email <a href="mailto:support@sablers.com">support@sablers.com</a> and we will respond within 30 days.</p>
       <h2>Where data is processed</h2>
-      <p>Our server runs on infrastructure we operate. AI providers may process data in other countries, including the United States.</p>
-
-      <h2>Your choices</h2>
-      <ul>
-        <li>Reset your chat and Library in the app at any time.</li>
-        <li>Ask us to delete server copies early, or ask what we hold, by emailing <a href="mailto:support@sablers.com">support@sablers.com</a> with the device ID shown in the app’s developer info, or a description of the job.</li>
-        <li>Depending on where you live, you may have rights to access, correct or delete your data, or to complain to a data protection authority.</li>
-      </ul>
-
+      <p>Our server runs on infrastructure we operate. Our AI providers may process data in other countries, including the United States, with appropriate safeguards.</p>
       <h2>Children</h2>
-      <p>Capa is not directed at children under 13 (or the minimum age in your country). Please do not upload photos of other people without their permission.</p>
-
+      <p>Capa is not directed at children under 13, or under the minimum age in your country. Please do not upload photos of other people without their permission.</p>
       <h2>Changes</h2>
-      <p>If we change this policy we will update the date above, and tell you in the app for important changes.</p>
-
+      <p>If we change this policy we will update the date above, and let you know in the app about important changes.</p>
       <h2>Contact</h2>
       <p>Sablers · <a href="mailto:support@sablers.com">support@sablers.com</a></p>
     </div>
@@ -90,8 +115,13 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Sablers. Capa is made by Sablers.</span>
-    <nav aria-label="Footer"><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
+    <nav><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('capa-lang',a.dataset.lang)}catch(e){}})});
+document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',function(e){var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
+</script>
 </body>
 </html>

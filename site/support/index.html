@@ -3,11 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{
+if(localStorage.getItem('capa-lang'))return;
+var have=["ko", "ja", "zh-hans", "zh-hant", "es", "fr", "de", "pt-br"],langs=navigator.languages||[navigator.language||'en'];
+for(var i=0;i<langs.length;i++){
+  var l=(langs[i]||'').toLowerCase(),p=l.split('-')[0],hit=null;
+  if(p==='en')return;
+  if(p==='zh')hit=/hant|-tw|-hk|-mo/.test(l)?'zh-hant':'zh-hans';
+  else if(p==='pt')hit='pt-br';
+  else if(have.indexOf(p)>=0)hit=p;
+  if(hit){location.replace('/'+hit+location.pathname+location.search+location.hash);return;}
+}}catch(e){}})();
+</script>
 <title>Support · Capa</title>
 <meta name="description" content="Get help with Capa: AI Photo Studio, join the TestFlight beta, or contact us.">
 <link rel="canonical" href="https://www.heycapa.com/support/">
 <link rel="alternate" hreflang="en" href="https://www.heycapa.com/support/">
 <link rel="alternate" hreflang="ko" href="https://www.heycapa.com/ko/support/">
+<link rel="alternate" hreflang="ja" href="https://www.heycapa.com/ja/support/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.heycapa.com/zh-hans/support/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.heycapa.com/zh-hant/support/">
+<link rel="alternate" hreflang="es" href="https://www.heycapa.com/es/support/">
+<link rel="alternate" hreflang="fr" href="https://www.heycapa.com/fr/support/">
+<link rel="alternate" hreflang="de" href="https://www.heycapa.com/de/support/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.heycapa.com/pt-br/support/">
 <link rel="alternate" hreflang="x-default" href="https://www.heycapa.com/support/">
 <meta name="theme-color" content="#FCF3E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1C1B" media="(prefers-color-scheme: dark)">
@@ -29,13 +49,26 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Capa"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
-    <nav class="nav" aria-label="Menu">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="" width="32" height="32"><span>Capa</span></a>
+    <details class="lang-menu">
+      <summary aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span></summary>
+      <ul>
+        <li><a href="/support/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li>
+        <li><a href="/ko/support/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li>
+        <li><a href="/ja/support/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/support/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-hans">简体中文</a></li>
+        <li><a href="/zh-hant/support/" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-hant">繁體中文</a></li>
+        <li><a href="/es/support/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+        <li><a href="/fr/support/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/de/support/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="/pt-br/support/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li>
+      </ul>
+    </details>
+    <nav class="nav">
       <a href="/">About</a>
       <a href="/support/" aria-current="page">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
-      <a class="lang" href="/ko/support/" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </div>
 </header>
@@ -46,18 +79,20 @@
       <p class="meta">We usually reply within two business days.</p>
       <div class="contact">
         <p><strong>Email</strong> <a href="mailto:support@sablers.com">support@sablers.com</a></p>
-        <p>Please include your iPhone model, iOS version and the app version (Profile → bottom of the screen). If a photo came out wrong, tell us which kind of photo you asked for.</p>
+        <p>Please include your iPhone model, iOS version and the app version (bottom of the Profile tab). If a photo came out wrong, tell us what you asked for.</p>
       </div>
-      <h2>Join the beta</h2>
-      <p>Capa is in TestFlight beta. Email us with the Apple ID email you use for TestFlight and we will send an invite.</p>
+      <h2 id="beta">Join the beta</h2>
+      <p>Capa is in TestFlight beta. Email us the Apple ID address you use for TestFlight and we will send you an invite.</p>
       <h2>Questions</h2>
       <div class="faq">
-        <details><summary>How do credits work?</summary><p>Each finished set of photos uses one credit, however many photos are in the set. A failed generation does not use a credit. Subscribers get credits every period, and credit packs can be bought on their own. Prices will be shown in the app before launch.</p></details>
-        <details><summary>Will my ID photo be accepted?</summary><p>Capa follows the size and background rules of the document you choose, but each office makes the final decision. Check the official requirements before you submit.</p></details>
-        <details><summary>Where are my photos stored?</summary><p>Your chat and Library are saved on your iPhone. The photos you send for a job are kept on our server for up to 7 days, and results for up to 30 days, then deleted automatically. See the <a href="/privacy/">privacy policy</a>.</p></details>
-        <details><summary>How do I delete my data?</summary><p>In the app, go to Profile and reset your chat and Library. Deleting the app removes everything on your iPhone. To have server copies deleted sooner, email us.</p></details>
-        <details><summary>How do I cancel a subscription or get a refund?</summary><p>Subscriptions are billed by Apple. Cancel in iPhone Settings → your name → Subscriptions. Refunds are requested from Apple at reportaproblem.apple.com.</p></details>
-        <details><summary>Restore purchases on a new iPhone</summary><p>Open Profile and tap Restore purchases while signed in with the same Apple ID.</p></details>
+        <details><summary>How do credits work?</summary><p>Each photo costs credits: usually 10, and 5 for an upscale. Capa shows the price before it starts and only charges for the photos it delivers, so a failed photo costs nothing. Plans add credits every month, and credit packs never expire.</p></details>
+        <details><summary>Do I get free credits?</summary><p>Yes. When you sign up you get 40 credits, enough for about four photos. Welcome credits expire after 30 days.</p></details>
+        <details><summary>Do I need an account?</summary><p>You can chat as a guest. To make photos, sign in with Apple or Google so your credits, purchases and photos stay safe if you change phones.</p></details>
+        <details><summary>Will my ID photo be accepted?</summary><p>Capa follows the size and background rules for the document you choose, but the issuing office always has the final say. Check the official requirements before you submit.</p></details>
+        <details><summary>Where are my photos stored?</summary><p>Your chat and Library are saved on your iPhone. Photos you send are kept on our server for up to 7 days, and results for up to 30 days, then deleted automatically. See the <a href="/privacy/">privacy policy</a>.</p></details>
+        <details><summary>How do I delete my account?</summary><p>Go to Profile → Delete account. Your account, photos, results, credits and sign-in details are removed from our server right away. If you subscribe, also cancel the subscription in your iPhone Settings.</p></details>
+        <details><summary>How do I cancel a subscription or get a refund?</summary><p>Subscriptions are billed by Apple. Cancel in iPhone Settings → your name → Subscriptions. Ask Apple for refunds at reportaproblem.apple.com.</p></details>
+        <details><summary>How do I restore purchases on a new iPhone?</summary><p>Sign in with the same Apple or Google account in Capa. To restore App Store purchases, tap Restore purchases in Profile.</p></details>
       </div>
     </div>
   </section>
@@ -65,8 +100,13 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Sablers. Capa is made by Sablers.</span>
-    <nav aria-label="Footer"><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
+    <nav><a href="/">About</a> <a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('capa-lang',a.dataset.lang)}catch(e){}})});
+document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',function(e){var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
+</script>
 </body>
 </html>
