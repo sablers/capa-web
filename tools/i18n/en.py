@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Good to know", "Fair credits, careful with your photos"],
         "fact_items": [
-            ["Pay per photo", "A photo is usually 10 credits, and the price shows before you start. Failed photos are free. Sign up and get 40 credits to try it."],
+            ["Pay per photo", "A photo is usually 10 credits, and the price shows before you start. Failed photos are free. Sign up and get 60 credits to try it."],
             ["Chat first, sign in later", "Chat with Capa as a guest. Sign in with Apple or Google when you are ready to make photos."],
             ["Photos are deleted on a timer", "Uploads leave our server after 7 days and results after 30 days. {privacy}"],
         ],
@@ -50,7 +50,7 @@ C = {
         "faq_h": "Questions",
         "faq": [
             ["How do credits work?", "Each photo costs credits: usually 10, and 5 for an upscale. Capa shows the price before it starts and only charges for the photos it delivers, so a failed photo costs nothing. Plans add credits every month, and credit packs never expire."],
-            ["Do I get free credits?", "Yes. When you sign up you get 40 credits, enough for about four photos. Welcome credits expire after 30 days."],
+            ["Do I get free credits?", "Yes. When you sign up you get 60 credits. Welcome credits expire after 30 days."],
             ["Do I need an account?", "You can chat as a guest. To make photos, sign in with Apple or Google so your credits, purchases and photos stay safe if you change phones."],
             ["Will my ID photo be accepted?", "Capa follows the size and background rules for the document you choose, but the issuing office always has the final say. Check the official requirements before you submit."],
             ["Where are my photos stored?", "Your chat and Library are saved on your iPhone. Photos you send are kept on our server for up to 7 days, and results for up to 30 days, then deleted automatically. See the {privacy}."],

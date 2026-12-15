@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Gut zu wissen", "Faire Credits, sorgfältiger Umgang mit deinen Fotos"],
         "fact_items": [
-            ["Bezahlt wird pro Foto", "Ein Foto kostet meist 10 Credits, und der Preis steht vor dem Start fest. Misslungene Fotos sind kostenlos. Zur Anmeldung schenken wir dir 40 Credits."],
+            ["Bezahlt wird pro Foto", "Ein Foto kostet meist 10 Credits, und der Preis steht vor dem Start fest. Misslungene Fotos sind kostenlos. Zur Anmeldung schenken wir dir 60 Credits."],
             ["Erst chatten, später anmelden", "Chatte als Gast mit Capa. Melde dich mit Apple oder Google an, wenn du Fotos erstellen willst."],
             ["Fotos werden automatisch gelöscht", "Hochgeladene Fotos werden nach 7 Tagen von unserem Server gelöscht, Ergebnisse nach 30 Tagen. {privacy}"],
         ],
@@ -50,7 +50,7 @@ C = {
         "faq_h": "Häufige Fragen",
         "faq": [
             ["Wie funktionieren Credits?", "Jedes Foto kostet Credits: meist 10, beim Hochskalieren 5. Capa zeigt dir den Preis vor dem Start und berechnet nur die Fotos, die tatsächlich fertig werden – ein misslungenes Foto kostet nichts. Abos bringen jeden Monat Credits, und Credit-Pakete verfallen nie."],
-            ["Gibt es Gratis-Credits?", "Ja. Bei der Anmeldung bekommst du 40 Credits, genug für etwa vier Fotos. Die Willkommens-Credits verfallen nach 30 Tagen."],
+            ["Gibt es Gratis-Credits?", "Ja. Bei der Anmeldung bekommst du 60 Credits. Die Willkommens-Credits verfallen nach 30 Tagen."],
             ["Brauche ich ein Konto?", "Chatten kannst du als Gast. Um Fotos zu erstellen, meldest du dich mit Apple oder Google an – so bleiben Credits, Käufe und Fotos erhalten, wenn du das Handy wechselst."],
             ["Wird mein Passbild akzeptiert?", "Capa hält sich an die Vorgaben zu Format und Hintergrund für das gewählte Dokument, die letzte Entscheidung trifft aber immer die ausstellende Behörde. Prüfe die offiziellen Anforderungen, bevor du es einreichst."],
             ["Wo werden meine Fotos gespeichert?", "Dein Chat und deine Mediathek liegen auf deinem iPhone. Fotos, die du schickst, bleiben höchstens 7 Tage auf unserem Server, Ergebnisse höchstens 30 Tage – danach werden sie automatisch gelöscht. Mehr dazu in der {privacy}."],

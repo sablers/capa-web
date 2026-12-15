@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Conviene saber", "Créditos claros y cuidado con tus fotos"],
         "fact_items": [
-            ["Pagas por foto", "Una foto suele costar 10 créditos y ves el precio antes de empezar. Si una foto falla, no se cobra. Al registrarte te regalamos 40 créditos."],
+            ["Pagas por foto", "Una foto suele costar 10 créditos y ves el precio antes de empezar. Si una foto falla, no se cobra. Al registrarte te regalamos 60 créditos."],
             ["Primero charla, luego regístrate", "Habla con Capa como invitado. Inicia sesión con Apple o Google cuando quieras crear fotos."],
             ["Las fotos se borran solas", "Las fotos que subes se borran de nuestro servidor a los 7 días, y los resultados a los 30. {privacy}"],
         ],
@@ -50,7 +50,7 @@ C = {
         "faq_h": "Preguntas frecuentes",
         "faq": [
             ["¿Cómo funcionan los créditos?", "Cada foto cuesta créditos: normalmente 10, y 5 si es una mejora de calidad. Capa te muestra el precio antes de empezar y solo cobra las fotos que entrega, así que una foto fallida no cuesta nada. Los planes suman créditos cada mes y los packs de créditos no caducan."],
-            ["¿Hay créditos gratis?", "Sí. Al registrarte recibes 40 créditos, suficientes para unas cuatro fotos. Los créditos de bienvenida caducan a los 30 días."],
+            ["¿Hay créditos gratis?", "Sí. Al registrarte recibes 60 créditos. Los créditos de bienvenida caducan a los 30 días."],
             ["¿Necesito una cuenta?", "Puedes chatear como invitado. Para crear fotos, inicia sesión con Apple o Google; así tus créditos, compras y fotos no se pierden si cambias de móvil."],
             ["¿Me aceptarán la foto de carnet?", "Capa sigue las normas de tamaño y fondo del documento que elijas, pero la decisión final siempre es del organismo que lo expide. Revisa los requisitos oficiales antes de presentarla."],
             ["¿Dónde se guardan mis fotos?", "Tu chat y tu Biblioteca se guardan en tu iPhone. Las fotos que envías se conservan en nuestro servidor un máximo de 7 días, y los resultados un máximo de 30, y después se borran automáticamente. Consulta la {privacy}."],
