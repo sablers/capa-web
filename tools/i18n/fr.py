@@ -6,7 +6,7 @@ C = {
     "lang_label": "Langue",
     "footer": "© 2026 Sablers. Capa est une app Sablers.",
     "updated": "Dernière mise à jour",
-    "date": "15 décembre 2026",
+    "date": "16 décembre 2026",
     "home": {
         "title": "Capa : studio photo IA · Photos d’identité, de profil et d’animaux, il suffit de demander",
         "desc": "Capa est un phoque noir avec un appareil photo. Dites-lui ce qu’il vous faut : à partir de vos propres photos, il réalise photos d’identité et de passeport, portraits de profil et photos de votre animal.",
@@ -74,11 +74,13 @@ C = {
             ["Connexion Apple ou Google : identifiant de compte et adresse e-mail", "Conserver votre compte, vos crédits et vos achats d’un appareil à l’autre", "Jusqu’à la suppression du compte"],
             ["Un identifiant d’appareil aléatoire créé par l’app", "Mode invité, crédits et prévention des abus", "Jusqu’à la suppression du compte"],
             ["Crédits, achats et historique des tâches", "Décompter correctement les crédits", "Jusqu’à la suppression du compte"],
+            ["Ce que vous envoyez via Contact et avis : le sujet, votre texte, des captures, la version de l'app et l'appareil, un e-mail pour la réponse et, si vous le choisissez, les messages récents du chat", "Vous répondre, corriger les problèmes et, après vérification, vous dédommager en crédits", "Jusqu'à la suppression de votre compte (ou plus tôt sur demande)"],
         ],
         "after_table": "Vous pouvez discuter en invité sans vous connecter. Pour créer des photos, vous vous connectez avec Apple ou Google. Si vous choisissez de masquer votre adresse avec « Se connecter avec Apple », nous ne recevons qu’une adresse de relais privée. Nous supprimons la localisation et les autres métadonnées EXIF des photos lors de l’envoi. Nous n’utilisons aucun traceur publicitaire et ne vendons pas vos données.",
         "sections": [
             ["Sur votre iPhone", "Votre discussion, votre Bibliothèque et les photos téléchargées sont stockées sur votre appareil. Vous pouvez effacer la discussion depuis Profil, et supprimer l’app efface les données locales. Capa ne demande l’accès à l’appareil photo et à la photothèque que pour prendre ou choisir des photos, et pour enregistrer les résultats quand vous touchez Télécharger."],
             ["Traitement par l’IA", "Pour créer les images et comprendre vos messages, les photos et textes envoyés sont traités par des prestataires d’IA agissant pour notre compte en tant que sous-traitants, actuellement OpenAI (États-Unis). Ils ne les traitent que pour nous renvoyer un résultat et, selon leurs conditions d’API, ne les utilisent pas par défaut pour entraîner leurs modèles. Ces transferts hors de l’UE sont encadrés par des garanties appropriées, comme les clauses contractuelles types de la Commission européenne."],
+            ["Contact et avis", "Ce que vous envoyez depuis Profil → Contact et avis, ou avec une carte d'avis dans le chat, est enregistré sur notre serveur pour que l'équipe l'examine, et une notification est envoyée à la messagerie de l'équipe (Slack, États-Unis), avec votre e-mail en partie masqué. Nous ne conservons normalement pas vos messages, mais si vous choisissez « Inclure cette conversation », vos 20 derniers messages sont enregistrés avec ce signalement. Les crédits ne sont jamais rendus automatiquement : l'équipe décide après examen."],
             ["Achats", "Les abonnements et packs de crédits sont gérés par Apple via l’App Store. Nous ne recevons jamais vos coordonnées bancaires, seulement une trace de l’achat pour ajouter vos crédits."],
             ["Supprimer votre compte", "Profil → Supprimer le compte efface immédiatement de notre serveur votre compte, vos photos, vos résultats, vos crédits et vos informations de connexion. Les crédits non utilisés ne peuvent pas être récupérés. Les abonnements étant gérés par Apple, résiliez-les dans les Réglages de l’iPhone."],
             ["Base légale et droits", "Nous traitons vos données pour fournir le service que vous demandez (exécution du contrat) et, pour la prévention des abus, sur la base de notre intérêt légitime. Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité, ainsi que du droit d’introduire une réclamation auprès de votre autorité de protection des données (en France, la CNIL). Écrivez-nous à <a href=\"mailto:{email}\">{email}</a> : nous répondons sous 30 jours."],
