@@ -6,7 +6,7 @@ C = {
     "lang_label": "Idioma",
     "footer": "© 2026 Sablers. Capa es una app de Sablers.",
     "updated": "Última actualización",
-    "date": "15 de diciembre de 2026",
+    "date": "16 de diciembre de 2026",
     "home": {
         "title": "Capa: estudio de fotos con IA · Fotos de carnet, de perfil y de mascotas con solo pedirlas",
         "desc": "Capa es una foca negra con una cámara. Dile qué necesitas y, a partir de tus propias fotos, te hace fotos de carnet y pasaporte, retratos de perfil y fotos de tu mascota.",
@@ -74,11 +74,13 @@ C = {
             ["Inicio de sesión con Apple o Google: identificador de cuenta y correo", "Mantener tu cuenta, créditos y compras entre dispositivos", "Hasta que elimines tu cuenta"],
             ["Un identificador aleatorio del dispositivo creado por la app", "Modo invitado, créditos y prevención de abusos", "Hasta que elimines tu cuenta"],
             ["Créditos, compras y registro de tareas", "Cobrar los créditos correctamente", "Hasta que elimines tu cuenta"],
+            ["Lo que envías en Contacto y comentarios: el tema, tu texto, capturas, la versión de la app y el dispositivo, un correo para responderte y los mensajes recientes del chat si decides incluirlos", "Para responderte, corregir problemas y, tras revisarlo, compensarte con créditos", "Hasta que elimines tu cuenta (o antes si lo pides)"],
         ],
         "after_table": "Puedes chatear como invitado sin iniciar sesión. Para crear fotos, inicias sesión con Apple o Google. Si con «Iniciar sesión con Apple» eliges ocultar tu correo, solo recibimos una dirección de reenvío privada. Eliminamos la ubicación y demás metadatos EXIF de las fotos al subirlas. No usamos rastreadores publicitarios ni vendemos tus datos.",
         "sections": [
             ["En tu iPhone", "Tu conversación, tu Biblioteca y las fotos que descargas se guardan en tu dispositivo. Puedes borrar el chat desde Perfil, y al eliminar la app se borran los datos locales. Capa solo pide acceso a la cámara y a la fototeca para que hagas o elijas fotos, y para guardar resultados cuando tocas descargar."],
             ["Procesamiento con IA", "Para crear imágenes y entender tus mensajes, las fotos y textos que envías los procesan proveedores de IA que actúan como encargados del tratamiento por cuenta nuestra, actualmente OpenAI (Estados Unidos). Solo los procesan para devolvernos un resultado y, según sus condiciones de API, no los usan por defecto para entrenar sus modelos. Las transferencias internacionales se realizan con garantías adecuadas, como las cláusulas contractuales tipo de la UE."],
+            ["Contacto y comentarios", "Lo que envías desde Perfil → Contacto y comentarios, o con una tarjeta de comentarios en el chat, se guarda en nuestro servidor para que el equipo lo revise, y se avisa al chat del equipo (Slack, Estados Unidos) con tu correo parcialmente oculto. Normalmente no guardamos los mensajes que escribes, pero si eliges «Incluir este chat», tus últimos 20 mensajes se guardan con ese reporte. Los créditos nunca se devuelven automáticamente; el equipo decide tras revisarlo."],
             ["Compras", "Las suscripciones y los packs de créditos los gestiona Apple a través del App Store. Nunca recibimos los datos de tu tarjeta, solo un registro de la compra para añadir tus créditos."],
             ["Eliminar tu cuenta", "En Perfil → Eliminar cuenta se borran al instante de nuestro servidor tu cuenta, fotos, resultados, créditos y datos de inicio de sesión. Los créditos no usados no se pueden recuperar. Las suscripciones las gestiona Apple, así que cancélalas en los Ajustes del iPhone."],
             ["Base legal y tus derechos", "Tratamos tus datos para prestarte el servicio que solicitas (ejecución del contrato) y, en el caso de la prevención de abusos, por nuestro interés legítimo. Tienes derecho de acceso, rectificación, supresión, oposición, limitación y portabilidad, y a reclamar ante tu autoridad de protección de datos (en España, la AEPD). Escríbenos a <a href=\"mailto:{email}\">{email}</a> y te responderemos en un plazo de 30 días."],

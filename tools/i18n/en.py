@@ -6,7 +6,7 @@ C = {
     "lang_label": "Language",
     "footer": "© 2026 Sablers. Capa is made by Sablers.",
     "updated": "Last updated",
-    "date": "December 15, 2026",
+    "date": "December 16, 2026",
     "home": {
         "title": "Capa: AI Photo Studio · ID, profile and pet photos by chat",
         "desc": "Capa is a black seal with a camera. Tell it what you need and it makes ID and passport photos, profile headshots and pet portraits from your own photos.",
@@ -74,11 +74,13 @@ C = {
             ["Apple or Google sign-in: account ID and email address", "To keep your account, credits and purchases across devices", "Until you delete your account"],
             ["A random device ID created by the app", "For guest mode, credits and abuse prevention", "Until you delete your account"],
             ["Credits, purchases and task records", "To charge credits correctly", "Until you delete your account"],
+            ["Messages you send through Contact & feedback: the topic, your text, screenshots, app version and device, an email for the reply, and recent chat messages if you choose to include them", "To answer you, fix problems and, after review, make up for them with credits", "Until you delete your account (or sooner if you ask)"],
         ],
         "after_table": "You can chat as a guest without signing in. To make photos you sign in with Apple or Google. With Sign in with Apple you can hide your email, in which case we receive a private relay address. We strip location and other EXIF metadata from photos when they are uploaded. We do not use advertising trackers and we do not sell your data.",
         "sections": [
             ["On your iPhone", "Your conversation, Library and downloaded photos are stored on your device. You can clear the chat in Profile, and deleting the app removes local data. Capa asks for camera and photo library access only so you can take or pick photos, and to save results when you tap download."],
             ["AI processing", "To create images and understand your messages, the photos and text you send are processed by AI service providers working on our behalf, currently OpenAI (United States). They process the data only to return a result to us, and under their API terms they do not use it to train their models by default."],
+            ["Contact & feedback", "What you send from Profile → Contact & feedback, or with a feedback card in the chat, is stored on our server so our team can review it, and a notice goes to our team chat (Slack, United States) with your email partly hidden. We normally keep no messages you type, but if you choose “Include this chat”, your last 20 chat messages are stored with that report. Credits are never given back automatically; our team decides after reviewing."],
             ["Purchases", "Subscriptions and credit packs are processed by Apple through the App Store. We never receive your card details, only a record of the purchase so we can add credits."],
             ["Deleting your account", "Profile → Delete account removes your account, photos, results, credits and sign-in details from our server immediately. Unused credits cannot be recovered. Subscriptions are managed by Apple, so cancel them in your iPhone Settings."],
             ["Your rights", "Depending on where you live, you may have the right to access, correct, delete or export your data, to object to or restrict processing, and to complain to your data protection authority. Email <a href=\"mailto:{email}\">{email}</a> and we will respond within 30 days."],

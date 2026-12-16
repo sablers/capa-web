@@ -6,7 +6,7 @@ C = {
     "lang_label": "Idioma",
     "footer": "© 2026 Sablers. A Capa é um app da Sablers.",
     "updated": "Última atualização",
-    "date": "15 de dezembro de 2026",
+    "date": "16 de dezembro de 2026",
     "home": {
         "title": "Capa: estúdio de fotos com IA · Fotos 3x4, de perfil e de pet é só pedir",
         "desc": "A Capa é uma foca preta com uma câmera. Diga do que você precisa e, a partir das suas próprias fotos, ela faz fotos 3x4 e de passaporte, fotos de perfil e retratos do seu pet.",
@@ -74,11 +74,13 @@ C = {
             ["Login com Apple ou Google: identificador da conta e e-mail", "Manter sua conta, créditos e compras entre aparelhos", "Até você excluir a conta"],
             ["Um identificador aleatório do aparelho criado pelo app", "Modo visitante, créditos e prevenção de abusos", "Até você excluir a conta"],
             ["Créditos, compras e histórico de tarefas", "Cobrar os créditos corretamente", "Até você excluir a conta"],
+            ["O que você envia em Contato e feedback: o assunto, seu texto, capturas de tela, versão do app e aparelho, um e-mail para resposta e, se você escolher, as mensagens recentes do chat", "Para responder, corrigir problemas e, depois de analisar, compensar com créditos", "Até você excluir sua conta (ou antes, se pedir)"],
         ],
         "after_table": "Você pode conversar como visitante sem fazer login. Para criar fotos, você entra com Apple ou Google. Se escolher ocultar seu e-mail em “Iniciar sessão com a Apple”, recebemos apenas um endereço de retransmissão privado. Removemos a localização e outros metadados EXIF das fotos no envio. Não usamos rastreadores de publicidade e não vendemos seus dados.",
         "sections": [
             ["No seu iPhone", "Sua conversa, sua Biblioteca e as fotos baixadas ficam no seu aparelho. Você pode limpar a conversa no Perfil, e apagar o app remove os dados locais. A Capa só pede acesso à câmera e às fotos para você tirar ou escolher fotos, e para salvar os resultados quando você toca em baixar."],
             ["Processamento por IA", "Para criar as imagens e entender suas mensagens, as fotos e textos enviados são processados por provedores de IA que atuam como operadores em nosso nome, hoje a OpenAI (Estados Unidos). Eles só processam os dados para nos devolver um resultado e, pelos termos da API, não os usam por padrão para treinar modelos. As transferências internacionais seguem as salvaguardas previstas na LGPD."],
+            ["Contato e feedback", "O que você envia em Perfil → Contato e feedback, ou por um cartão de feedback no chat, fica salvo no nosso servidor para a equipe analisar, e um aviso vai para o chat da equipe (Slack, Estados Unidos), com seu e-mail parcialmente oculto. Normalmente não guardamos as mensagens que você digita, mas se você escolher “Incluir este chat”, suas últimas 20 mensagens ficam salvas com esse relato. Créditos nunca são devolvidos automaticamente; a equipe decide depois de analisar."],
             ["Compras", "Assinaturas e pacotes de créditos são processados pela Apple na App Store. Nunca recebemos os dados do seu cartão, apenas o registro da compra para adicionar seus créditos."],
             ["Excluir sua conta", "Em Perfil → Excluir conta, sua conta, fotos, resultados, créditos e dados de login são apagados do nosso servidor imediatamente. Créditos não usados não podem ser recuperados. As assinaturas são gerenciadas pela Apple, então cancele nos Ajustes do iPhone."],
             ["Bases legais e seus direitos", "Tratamos seus dados para prestar o serviço que você pede (execução de contrato) e, na prevenção de abusos, com base no nosso legítimo interesse. Pela LGPD, você pode pedir confirmação e acesso, correção, anonimização, portabilidade e eliminação dos dados, além de reclamar à ANPD. Escreva para <a href=\"mailto:{email}\">{email}</a> e responderemos em até 15 dias."],
