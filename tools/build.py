@@ -428,6 +428,73 @@ for mod, tag, prefix, locale in LANGS:
     write(d + "invite", page(mod, tag, prefix, locale, "invite/", f"{title} · {C[mod]['name']}", lead, invite(mod, prefix),
                              robots="noindex", og=f"og/invite-{prefix or 'en'}.png", og_alt=title))
 
+# Code links from the app: /code/?code=SPRING-50 opens Profile › Enter code in Capa with the code filled in
+# (capa://redeem?code=…). Same shape as the invite page; promo codes and invite codes both work there.
+CODE = {
+    "en": ("You've got a Capa code", "Enter this code in Capa, the AI photo studio you just chat with, to get credits or a gift.", "Code", "Copy code", "Copied!", "Enter in Capa", "Get Capa", ["Get Capa on your iPhone.", "Tap Enter in Capa, or paste the code in Profile › Enter code.", "Tap Redeem and it's yours."], "This link has no code. Ask for it to be sent again."),
+    "ko": ("카파 코드가 도착했어요", "대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 카파에서 이 코드를 등록하면 크레딧이나 선물을 받아요.", "코드", "코드 복사", "복사했어요!", "카파에서 등록하기", "카파 받기", ["iPhone에 카파를 설치해요.", "카파에서 등록하기를 누르거나, 프로필 › 코드 입력에 코드를 붙여 넣어요.", "등록을 누르면 바로 받아요."], "코드가 없는 링크예요. 다시 보내 달라고 해 주세요."),
+    "ja": ("カパのコードが届きました", "話すだけで写真を作れるAIフォトスタジオ「カパ」でこのコードを登録すると、クレジットやプレゼントがもらえます。", "コード", "コードをコピー", "コピーしました！", "カパで登録", "カパを入手", ["iPhoneにカパを入れます。", "「カパで登録」をタップするか、プロフィール › コードを入力 にコードを貼り付けます。", "登録をタップすればすぐに受け取れます。"], "このリンクにはコードがありません。もう一度送ってもらってください。"),
+    "zh_hans": ("你收到了一个卡帕兑换码", "在卡帕（聊聊天就能做照片的 AI 照相馆）中兑换这个码，即可获得点数或礼物。", "兑换码", "复制兑换码", "已复制！", "在卡帕中兑换", "获取卡帕", ["在 iPhone 上安装卡帕。", "点“在卡帕中兑换”，或在“我的 › 输入兑换码”粘贴。", "点兑换，马上到账。"], "这个链接没有兑换码，请让对方再发一次。"),
+    "zh_hant": ("你收到一組卡帕兌換碼", "在卡帕（聊聊天就能做照片的 AI 照相館）中兌換這組碼，就能獲得點數或禮物。", "兌換碼", "複製兌換碼", "已複製！", "在卡帕中兌換", "取得卡帕", ["在 iPhone 上安裝卡帕。", "點「在卡帕中兌換」，或在「個人檔案 › 輸入兌換碼」貼上。", "點兌換，馬上入帳。"], "這個連結沒有兌換碼，請對方再傳一次。"),
+    "es": ("Tienes un código de Capa", "Canjea este código en Capa, el estudio de fotos con IA con el que solo charlas, y recibe créditos o un regalo.", "Código", "Copiar código", "¡Copiado!", "Canjear en Capa", "Obtener Capa", ["Instala Capa en tu iPhone.", "Toca Canjear en Capa o pega el código en Perfil › Introducir código.", "Toca Canjear y listo."], "Este enlace no tiene código. Pide que te lo envíen de nuevo."),
+    "fr": ("Vous avez reçu un code Capa", "Utilisez ce code dans Capa, le studio photo IA avec qui il suffit de discuter, pour recevoir des crédits ou un cadeau.", "Code", "Copier le code", "Copié !", "Utiliser dans Capa", "Obtenir Capa", ["Installez Capa sur votre iPhone.", "Touchez Utiliser dans Capa, ou collez le code dans Profil › Saisir un code.", "Touchez Valider : c'est à vous."], "Ce lien n'a pas de code. Demandez qu'on vous le renvoie."),
+    "de": ("Du hast einen Capa-Code", "Löse diesen Code in Capa ein, dem KI-Fotostudio, mit dem du einfach chattest, und hol dir Credits oder ein Geschenk.", "Code", "Code kopieren", "Kopiert!", "In Capa einlösen", "Capa holen", ["Installiere Capa auf deinem iPhone.", "Tippe auf In Capa einlösen oder füge den Code unter Profil › Code eingeben ein.", "Auf Einlösen tippen, fertig."], "Dieser Link hat keinen Code. Lass ihn dir noch einmal schicken."),
+    "pt_br": ("Você recebeu um código da Capa", "Resgate este código na Capa, o estúdio de fotos com IA em que você só conversa, e ganhe créditos ou um presente.", "Código", "Copiar código", "Copiado!", "Resgatar na Capa", "Baixar a Capa", ["Instale a Capa no seu iPhone.", "Toque em Resgatar na Capa ou cole o código em Perfil › Inserir código.", "Toque em Resgatar e pronto."], "Este link não tem código. Peça para enviarem de novo."),
+}
+
+
+def code_page(mod, prefix):
+    title, lead, label, copy, copied, open_, get, steps, missing = CODE[mod]
+    get_url = APP_STORE_URL or f"{base(prefix)}support/"
+    lis = "".join(f"<li>{esc(t)}</li>" for t in steps)
+    return f"""  <section class="doc invite" aria-labelledby="code-title">
+    <div class="wrap">
+      <img src="/assets/icon-512.png" alt="" width="72" height="72" class="invite-icon">
+      <h1 id="code-title">{esc(title)}</h1>
+      <p class="lead">{esc(lead)}</p>
+      <div class="invite-code" id="code-box">
+        <span class="invite-label">{esc(label)}</span>
+        <strong id="code-value">——————</strong>
+        <button class="btn btn-ghost" type="button" id="code-copy">{esc(copy)}</button>
+      </div>
+      <p class="note" id="code-missing" hidden>{esc(missing)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="code-open" href="capa://redeem">{esc(open_)}</a>
+        <a class="btn btn-ghost" id="code-get" href="{get_url}">{esc(get)}</a>
+      </div>
+      <ol class="invite-steps">{lis}</ol>
+    </div>
+  </section>
+  <script>
+  (function () {{
+    var copy = {json.dumps(copy, ensure_ascii=False)}, copied = {json.dumps(copied, ensure_ascii=False)};
+    var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20);
+    if (!code) {{
+      document.getElementById("code-box").hidden = true;
+      document.getElementById("code-open").hidden = true;
+      document.getElementById("code-missing").hidden = false;
+      return;
+    }}
+    document.getElementById("code-value").textContent = code;
+    document.getElementById("code-open").href = "capa://redeem?code=" + encodeURIComponent(code);
+    document.querySelectorAll(".lang-menu a[data-lang]").forEach(function (a) {{ a.href += location.search; }});
+    var btn = document.getElementById("code-copy");
+    function put() {{ return navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject(); }}
+    btn.addEventListener("click", function () {{
+      put().then(function () {{ btn.textContent = copied; setTimeout(function () {{ btn.textContent = copy; }}, 1600); }}, function () {{}});
+    }});
+    // Copy the code before leaving for the store, so it can be pasted in the app.
+    document.getElementById("code-get").addEventListener("click", function () {{ put().catch(function () {{}}); }});
+  }})();
+  </script>"""
+
+
+for mod, tag, prefix, locale in LANGS:
+    d = f"{prefix}/" if prefix else ""
+    title, lead = CODE[mod][0], CODE[mod][1]
+    write(d + "code", page(mod, tag, prefix, locale, "code/", f"{title} · {C[mod]['name']}", lead, code_page(mod, prefix),
+                           robots="noindex", og=f"og/{prefix or 'en'}.png", og_alt=title))
+
 # One 404 page for every language: GitHub Pages serves /404.html for every miss.
 nf = "\n".join(
     f'      <div lang="{t}"><h2>{C[m]["notfound"][0]}</h2><p>{C[m]["notfound"][1]} <a href="{base(p)}">{C[m]["notfound"][2]}</a></p></div>'
