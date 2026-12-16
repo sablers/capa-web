@@ -6,7 +6,7 @@ C = {
     "lang_label": "Sprache",
     "footer": "© 2026 Sablers. Capa ist eine App von Sablers.",
     "updated": "Stand",
-    "date": "16. Dezember 2026",
+    "date": "17. Dezember 2026",
     "home": {
         "title": "Capa: KI-Fotostudio · Passbilder, Profilfotos und Tierporträts im Chat",
         "desc": "Capa ist eine schwarze Robbe mit Kamera. Sag ihr, was du brauchst, und sie macht aus deinen eigenen Fotos Pass- und Bewerbungsbilder, Profilfotos und Porträts deines Haustiers.",
@@ -79,7 +79,7 @@ C = {
         "after_table": "Du kannst als Gast chatten, ohne dich anzumelden. Um Fotos zu erstellen, meldest du dich mit Apple oder Google an. Wenn du bei „Mit Apple anmelden“ deine E-Mail-Adresse verbirgst, erhalten wir nur eine private Weiterleitungsadresse. Beim Hochladen entfernen wir Standort- und andere EXIF-Metadaten aus den Fotos. Wir setzen keine Werbe-Tracker ein und verkaufen deine Daten nicht.",
         "sections": [
             ["Auf deinem iPhone", "Dein Chat, deine Mediathek und heruntergeladene Fotos werden auf deinem Gerät gespeichert. Den Chat kannst du im Profil leeren, und beim Löschen der App werden die lokalen Daten entfernt. Capa fragt nur nach Zugriff auf Kamera und Fotomediathek, damit du Fotos aufnehmen oder auswählen und Ergebnisse beim Tippen auf Herunterladen speichern kannst."],
-            ["Verarbeitung durch KI", "Um Bilder zu erstellen und deine Nachrichten zu verstehen, werden die Fotos und Texte, die du schickst, von KI-Dienstleistern als Auftragsverarbeiter in unserem Auftrag verarbeitet, derzeit OpenAI (USA). Sie verarbeiten die Daten nur, um uns ein Ergebnis zurückzugeben, und nutzen sie laut ihren API-Bedingungen standardmäßig nicht zum Training ihrer Modelle. Für die Übermittlung in die USA bestehen geeignete Garantien, etwa die EU-Standardvertragsklauseln."],
+            ["Verarbeitung durch KI", "Um Bilder zu erstellen und deine Nachrichten zu verstehen, werden die Fotos und Texte, die du schickst, von KI-Dienstleistern als Auftragsverarbeiter in unserem Auftrag verarbeitet, derzeit OpenAI, Google (Gemini), Topaz Labs und Let's Enhance (Claid.ai), alle mit Sitz in den USA; jede Anfrage geht nur an den Anbieter, der diese Art von Foto bearbeitet. Sie verarbeiten die Daten nur, um uns ein Ergebnis zurückzugeben, und nutzen sie laut ihren API-Bedingungen standardmäßig nicht zum Training ihrer Modelle. Für die Übermittlung in die USA bestehen geeignete Garantien, etwa die EU-Standardvertragsklauseln."],
             ["Kontakt & Feedback", "Was du über Profil → Kontakt & Feedback oder eine Feedback-Karte im Chat sendest, wird auf unserem Server gespeichert, damit unser Team es prüfen kann, und eine Benachrichtigung geht an den Team-Chat (Slack, USA), mit teilweise verdeckter E-Mail. Deine Nachrichten speichern wir sonst nicht, aber wenn du „Diesen Chat mitsenden“ wählst, werden deine letzten 20 Chatnachrichten mit dieser Meldung gespeichert. Credits werden nie automatisch erstattet; unser Team entscheidet nach der Prüfung."],
             ["Käufe", "Abos und Credit-Pakete werden von Apple über den App Store abgewickelt. Deine Zahlungsdaten erhalten wir nie, nur einen Nachweis über den Kauf, damit wir die Credits gutschreiben können."],
             ["Konto löschen", "Unter Profil → Konto löschen werden dein Konto, deine Fotos, Ergebnisse, Credits und Anmeldedaten sofort von unserem Server gelöscht. Nicht genutzte Credits lassen sich nicht wiederherstellen. Abos verwaltet Apple – kündige sie daher in den iPhone-Einstellungen."],
