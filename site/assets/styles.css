@@ -175,4 +175,5 @@ h3 { font-size: 22px; font-weight: 700; }
 .invite-code[hidden] { display: none; }
 .invite-label { font-size: 14px; opacity: .7; }
 .invite-code strong { font: 600 34px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; }
+.code-page .invite-code strong { font-size: clamp(20px, 6.4vw, 34px); letter-spacing: .1em; max-width: 100%; overflow-wrap: anywhere; }
 .invite-steps { text-align: left; margin: 28px auto 0; max-width: 420px; line-height: 1.6; }
