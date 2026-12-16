@@ -447,7 +447,7 @@ def code_page(mod, prefix):
     title, lead, label, copy, copied, open_, get, steps, missing = CODE[mod]
     get_url = APP_STORE_URL or f"{base(prefix)}support/"
     lis = "".join(f"<li>{esc(t)}</li>" for t in steps)
-    return f"""  <section class="doc invite" aria-labelledby="code-title">
+    return f"""  <section class="doc invite code-page" aria-labelledby="code-title">
     <div class="wrap">
       <img src="/assets/icon-512.png" alt="" width="72" height="72" class="invite-icon">
       <h1 id="code-title">{esc(title)}</h1>
@@ -468,7 +468,9 @@ def code_page(mod, prefix):
   <script>
   (function () {{
     var copy = {json.dumps(copy, ensure_ascii=False)}, copied = {json.dumps(copied, ensure_ascii=False)};
-    var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20);
+    // Only a whole, well-formed code is used; anything else shows the missing-code note.
+    var raw = (new URLSearchParams(location.search).get("code") || "").trim();
+    var code = /^[A-Za-z0-9-]{{4,20}}$/.test(raw) ? raw.toUpperCase() : "";
     if (!code) {{
       document.getElementById("code-box").hidden = true;
       document.getElementById("code-open").hidden = true;

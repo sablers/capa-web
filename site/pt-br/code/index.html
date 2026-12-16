@@ -76,7 +76,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="doc invite" aria-labelledby="code-title">
+  <section class="doc invite code-page" aria-labelledby="code-title">
     <div class="wrap">
       <img src="/assets/icon-512.png" alt="" width="72" height="72" class="invite-icon">
       <h1 id="code-title">Você recebeu um código da Capa</h1>
@@ -97,7 +97,9 @@
   <script>
   (function () {
     var copy = "Copiar código", copied = "Copiado!";
-    var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20);
+    // Only a whole, well-formed code is used; anything else shows the missing-code note.
+    var raw = (new URLSearchParams(location.search).get("code") || "").trim();
+    var code = /^[A-Za-z0-9-]{4,20}$/.test(raw) ? raw.toUpperCase() : "";
     if (!code) {
       document.getElementById("code-box").hidden = true;
       document.getElementById("code-open").hidden = true;
