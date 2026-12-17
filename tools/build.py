@@ -24,6 +24,11 @@ VERIFY = {
     "naver-site-verification": "40f5e296affc9a323f057fae66df6ae0fca18fd0",
     "msvalidate.01": "",
 }
+# PostHog error tracking (project Capa 824231, US). A public client key; empty = no script.
+# Only JavaScript errors are sent: no page views, clicks, replay, cookies or storage. URLs lose their
+# query (invite and code links carry codes) and messages are scrubbed in before_send.
+POSTHOG_KEY = "phc_xdqSvg2CKyUZJjow2s7m7vn2v2Wj9Mn8oPxnqymzcPzL"
+POSTHOG_HOST = "https://us.i.posthog.com"
 APP_STORE_ID = ""  # numeric App Store id once Capa is public: adds the Safari smart app banner
 # IndexNow key (Bing, Naver, Yandex, Seznam). The key file is served at /<key>.txt and the
 # Pages workflow pings api.indexnow.org with the sitemap after each deploy.
@@ -112,6 +117,34 @@ for(var i=0;i<langs.length;i++){
 </script>"""
 
 
+ERRORS = """<script>
+(function(){try{
+var w=window,p=w.posthog=w.posthog||[];if(p.__SV)return;p._i=[];p.__SV=1;
+var scrub=function(t,max){t=String(t||'')
+.replace(/[A-Za-z0-9._%%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/g,'[email]')
+.replace(/\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b/gi,'[id]')
+.replace(/\\?[^\\s#"']*=[^\\s#"']*/g,'?[query]')
+.replace(/\\+?\\d[\\d -]{8,}\\d/g,'[number]');return t.length>max?t.slice(0,max)+'\u2026':t;};
+p._i.push([%s,{api_host:%s,persistence:'memory',autocapture:false,capture_pageview:false,capture_pageleave:false,
+disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:true,
+before_send:function(e){if(!e||e.event!=='$exception')return null;var q=e.properties||{};
+['$current_url','$referrer','$initial_current_url','$initial_referrer','$session_entry_url','$session_entry_referrer'].forEach(function(k){if(typeof q[k]==='string')q[k]=q[k].split(/[?#]/)[0];});
+(q.$exception_list||[]).forEach(function(x){if(!x)return;if(typeof x.value==='string')x.value=scrub(x.value,300);
+((x.stacktrace||{}).frames||[]).forEach(function(f){if(f&&typeof f.filename==='string')f.filename=f.filename.split(/[?#]/)[0];if(f&&typeof f.abs_path==='string')f.abs_path=f.abs_path.split(/[?#]/)[0];});});
+q.site='heycapa.com';return e;}},'posthog']);
+var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
+s.src=%s;document.head.appendChild(s);
+}catch(e){}})();
+</script>"""
+
+
+def errors_script():
+    if not POSTHOG_KEY:
+        return ""
+    assets = POSTHOG_HOST.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js"
+    return ERRORS % (json.dumps(POSTHOG_KEY), json.dumps(POSTHOG_HOST), json.dumps(assets)) + "\n"
+
+
 def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None, og=None, og_alt=None):
     c = C[mod]
     og = og or f"og/{prefix or 'en'}.png"
@@ -153,7 +186,7 @@ def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None, og=None
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/styles.css">
-<meta property="og:type" content="website">
+{errors_script()}<meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(c['name'])}">
 <meta property="og:locale" content="{locale}">
 <meta property="og:url" content="{url}">
