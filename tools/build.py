@@ -27,7 +27,7 @@ VERIFY = {
 # PostHog error tracking (project Capa 824231, US). A public client key; empty = no script.
 # Only JavaScript errors are sent: no page views, clicks, replay, cookies or storage. URLs lose their
 # query (invite and code links carry codes) and messages are scrubbed in before_send.
-POSTHOG_KEY = ""
+POSTHOG_KEY = "phc_xdqSvg2CKyUZJjow2s7m7vn2v2Wj9Mn8oPxnqymzcPzL"
 POSTHOG_HOST = "https://us.i.posthog.com"
 APP_STORE_ID = ""  # numeric App Store id once Capa is public: adds the Safari smart app banner
 # IndexNow key (Bing, Naver, Yandex, Seznam). The key file is served at /<key>.txt and the
